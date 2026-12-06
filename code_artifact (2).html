@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم التاريخ | كلية الآداب السواني - جامعة طرابلس</title>
+    
+    <!-- استدعاء خطوط جوجل العربية والإنجليزية الأنيقة (Cairo, Amiri & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- إعدادات ألوان وخطوط Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                        serif: ['Amiri', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#243042',
+                            900: '#1B2432',
+                            950: '#111722',
+                        },
+                        gold: {
+                            400: '#D4AC68',
+                            500: '#B88A44',
+                            600: '#9A7032',
+                        },
+                        olive: {
+                            500: '#4A6B4D',
+                            600: '#3B573E',
+                            100: '#EBF0EC',
+                        },
+                        parchment: {
+                            50: '#FAF6EE',
+                            100: '#F6EFE0',
+                            200: '#E8DEC8',
+                            300: '#D6C6A5',
+                        }
+                    },
+                    backgroundImage: {
+                        'islamic-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b88a44' fill-opacity='0.09'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6EFE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B2432;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B88A44;
+        }
+
+        /* ضبط الخط عند التحويل إلى الإنجليزية */
+        html[lang="en"] body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        
+        /* تأثيرات حركية ناعمة */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-parchment-50 text-navy-900 font-sans antialiased selection:bg-gold-500 selection:text-white overflow-x-hidden">
+
+    <!-- ================= 1. شريط التنقل العلوي الثابت (Navbar) ================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur-md text-white border-b border-gold-500/40 transition-all duration-300 shadow-lg">
+        <!-- شريط الروابط المؤسسية العليا على نسق بوابة كلية الآداب السواني -->
+        <div class="bg-navy-950/95 border-b border-white/10 text-[11px] text-parchment-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-4 shrink-0">
+                    <a href="#curriculum" data-i18n="top_students" class="hover:text-gold-400 transition">الطلبة</a>
+                    <a href="#faculty" data-i18n="top_staff" class="hover:text-gold-400 transition">الأساتذة</a>
+                    <a href="#about" data-i18n="top_alumni" class="hover:text-gold-400 transition">الخريجون</a>
+                    <a href="https://sms.uot.edu.ly/ars" target="_blank" rel="noopener noreferrer" data-i18n="top_sms" class="hover:text-gold-400 transition">نظام التسجيل والدراسة</a>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="https://uot.edu.ly/ars/" target="_blank" rel="noopener noreferrer" data-i18n="top_faculty_portal" class="text-gold-400 hover:underline font-semibold">بوابة كلية الآداب السواني</a>
+                    <span class="text-white/20">|</span>
+                    <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" class="hover:text-blue-300 transition flex items-center gap-1">
+                        <i class="fab fa-facebook-f"></i>
+                        <span data-i18n="nav_fb">فيسبوك</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 gap-2">
+                <!-- الوسط: روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5">
+                    <a href="#home" data-i18n="nav_home" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gold-400 bg-navy-800/80 transition">الرئيسية</a>
+                    <a href="#about" data-i18n="nav_about" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">عن القسم</a>
+                    <a href="#curriculum" data-i18n="nav_curriculum" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">البرامج الدراسية</a>
+                    <a href="#faculty" data-i18n="nav_faculty" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">هيئة التدريس</a>
+                    <a href="#library" data-i18n="nav_research" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">البحث العلمي</a>
+                    <a href="#announcements" data-i18n="nav_announcements" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">الأخبار والإعلانات</a>
+                    <a href="#contact" data-i18n="nav_contact" class="px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-gray-200 hover:text-gold-400 hover:bg-navy-800/50 transition">تواصل معنا</a>
+                    <a href="https://uot.edu.ly/ars/" target="_blank" rel="noopener noreferrer" data-i18n="nav_portal" class="mx-1 px-3 py-2 rounded-xl text-xs font-bold bg-olive-600/30 text-emerald-200 border border-olive-500/40 hover:bg-olive-600 hover:text-white transition">البوابة الإلكترونية</a>
+                    <!-- زر تبديل اللغة (عربي / إنجليزي) -->
+                    <button type="button" id="lang-toggle-btn" aria-label="Switch Language" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-navy-950 hover:bg-gold-400 transition shadow flex items-center gap-1.5">
+                        <i class="fas fa-globe"></i>
+                        <span id="lang-btn-label">EN</span>
+                    </button>
+                </nav>
+
+                <!-- الجانب الأيسر (في العربية) / النهاية: زر اللغة للهواتف + شعار جامعة طرابلس + زر القائمة -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- زر تبديل اللغة للشاشات المتوسطة والصغيرة -->
+                    <button type="button" id="lang-toggle-btn-mobile" aria-label="Switch Language" class="lg:hidden px-2.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-navy-950 hover:bg-gold-400 transition shadow flex items-center gap-1">
+                        <i class="fas fa-globe"></i>
+                        <span id="lang-btn-label-mobile">EN</span>
+                    </button>
+
+                    <a href="#home" class="flex items-center gap-2.5 group" title="جامعة طرابلس">
+                        <div class="hidden sm:block text-start">
+                            <span id="nav-uni-name" class="block text-xs xl:text-sm font-bold text-white group-hover:text-gold-400 transition-colors">جامعة طرابلس</span>
+                            <span id="nav-uni-sub" class="block text-[10px] text-gold-400/90">University of Tripoli</span>
+                        </div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 border-2 border-gold-500 shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0 flex items-center justify-center">
+                            <img src="شعار جامعة طرابلس.jpeg" alt="شعار جامعة طرابلس" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/1B2432?text=UOT';"
+                                 class="w-full h-full object-contain rounded-full">
+                        </div>
+                    </a>
+
+                    <!-- زر القائمة للهواتف والأجهزة اللوحية -->
+                    <button type="button" id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-navy-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-navy-800 px-4 pt-2 pb-5 space-y-1 shadow-2xl">
+            <a href="#home" data-i18n="nav_home" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-gold-400 bg-navy-800">الرئيسية</a>
+            <a href="#about" data-i18n="nav_about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">عن القسم</a>
+            <a href="#curriculum" data-i18n="nav_curriculum" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">البرامج والمقررات</a>
+            <a href="#faculty" data-i18n="nav_faculty" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">أعضاء هيئة التدريس</a>
+            <a href="#announcements" data-i18n="nav_announcements" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">الإعلانات والأخبار</a>
+            <a href="#library" data-i18n="nav_library" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">المكتبة والأرشيف</a>
+            <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center justify-center gap-2 px-4 py-3 mt-2 rounded-xl text-base font-bold bg-[#1877F2] text-white">
+                <i class="fab fa-facebook-f"></i>
+                <span data-i18n="fb_official_mobile">صفحتنا الرسمية على فيسبوك</span>
+            </a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-base font-bold text-center bg-gold-500 text-navy-950">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ================= 2. القسم الرئيسي (Hero Section) ================= -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-navy-950 text-white overflow-hidden">
+        <!-- خلفية تراثية ونقوش وتدرج لوني -->
+        <div class="absolute inset-0 bg-islamic-pattern opacity-60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-900/90 via-navy-950/95 to-navy-950"></div>
+        
+        <!-- دوائر إضاءة ذهبية وزيتونية خافتة في الخلفية -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-olive-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                
+                <!-- الجانب الأول (اليمين في RTL): شعار قسم التاريخ -->
+                <div class="lg:col-span-3 flex flex-col items-center justify-center order-2 lg:order-1">
+                    <div class="relative group">
+                        <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-gold-500/40 to-olive-500/30 blur-md group-hover:blur-lg transition"></div>
+                        <div class="relative w-40 h-40 sm:w-48 sm:h-48 xl:w-52 xl:h-52 rounded-full bg-parchment-100 p-1.5 border-4 border-gold-500 shadow-2xl overflow-hidden">
+                            <img src="watermarked_img_17059565543116533228.jpg" alt="شعار قسم التاريخ - كلية الآداب السواني" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/300x300/F6EFE0/1B2432?text=History+Dept';"
+                                 class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span data-i18n="hero_dept_badge" class="inline-block px-3.5 py-1 rounded-full bg-navy-900/90 border border-gold-500/40 text-gold-400 text-xs font-bold">
+                            قسم التاريخ
+                        </span>
+                        <p data-i18n="hero_faculty_label" class="text-xs text-parchment-200 mt-1">كلية الآداب السواني</p>
+                    </div>
+                </div>
+
+                <!-- المنتصف (Center): النص التعريفي الرسمي والأزرار التفاعلية -->
+                <div class="lg:col-span-6 text-center space-y-6 order-1 lg:order-2">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold shadow-sm">
+                        <i class="fas fa-university"></i>
+                        <span data-i18n="hero_top_tag">جامعة طرابلس • كلية الآداب السواني - قسم التاريخ</span>
+                    </div>
+                    
+                    <h2 data-i18n="hero_main_heading" class="text-3xl sm:text-4xl xl:text-5xl font-extrabold leading-tight">
+                        نستقرئ <span class="text-gold-400 font-serif">عراقة الماضي</span><br>
+                        لنستشرف آفاق المستقبل
+                    </h2>
+
+                    <p data-i18n="hero_subtitle" class="text-parchment-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                        صرحٌ أكاديمي يُعنى بدراسة التاريخ الليبي والإسلامي والإنساني وفق مناهج البحث العلمي الرصين، لتأهيل باحثين ومؤرخين يسهمون في صون الذاكرة الوطنية وبناء الوعي الحضاري.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1">
+                        <a href="#curriculum" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-navy-950 font-bold text-sm hover:from-gold-400 hover:to-gold-500 transition shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                            <i class="fas fa-book-open"></i>
+                            <span data-i18n="hero_btn_plan">الخطة الدراسية</span>
+                        </a>
+                        <a href="#announcements" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-navy-800/80 border border-olive-500/60 text-white font-semibold text-sm hover:bg-olive-600/30 hover:border-gold-400 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-bullhorn text-gold-400"></i>
+                            <span data-i18n="hero_btn_news">لوحة الإعلانات</span>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#1877F2]/20 border border-[#1877F2]/50 text-white font-semibold text-sm hover:bg-[#1877F2] hover:border-[#1877F2] transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fab fa-facebook-f text-blue-300"></i>
+                            <span data-i18n="hero_btn_fb">صفحتنا على فيسبوك</span>
+                        </a>
+                    </div>
+
+                    <!-- اقتباس ابن خلدون وإحصائيات سريعة -->
+                    <div class="bg-navy-900/80 border border-gold-500/25 rounded-2xl p-4 max-w-xl mx-auto">
+                        <blockquote data-i18n="hero_quote" class="font-serif text-sm sm:text-base text-parchment-100 italic">
+                            "إنَّ التاريخ في ظاهره لا يزيد على إخبار عن الأيام والدول... وفي باطنه نظرٌ وتحقيق، وتعليلٌ للكائنات ومباديها دقيق."
+                            <span class="block text-[11px] font-sans not-italic text-gold-400 mt-1 font-bold">— عبد الرحمن بن خلدون</span>
+                        </blockquote>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-navy-800/80 max-w-lg mx-auto">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold-400">8</div>
+                            <div data-i18n="stat_semesters" class="text-[11px] sm:text-xs text-parchment-200 mt-0.5">فصول دراسية</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold-400">12</div>
+                            <div data-i18n="stat_faculty_count" class="text-[11px] sm:text-xs text-parchment-200 mt-0.5">عضو هيئة تدريس</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold-400">121-124</div>
+                            <div data-i18n="stat_units" class="text-[11px] sm:text-xs text-parchment-200 mt-0.5">وحدة دراسية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الجانب الثاني (اليسار في RTL): شعار جامعة طرابلس -->
+                <div class="lg:col-span-3 flex flex-col items-center justify-center order-3">
+                    <div class="relative group">
+                        <div class="absolute -inset-2 rounded-full bg-gradient-to-tl from-gold-500/40 to-amber-400/25 blur-md group-hover:blur-lg transition"></div>
+                        <div class="relative w-40 h-40 sm:w-48 sm:h-48 xl:w-52 xl:h-52 rounded-full bg-white p-3 border-4 border-gold-500 shadow-2xl overflow-hidden flex items-center justify-center">
+                            <img src="شعار جامعة طرابلس.jpeg" alt="شعار جامعة طرابلس" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/300x300/FFFFFF/1B2432?text=University+of+Tripoli';"
+                                 class="w-full h-full object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span data-i18n="hero_uni_badge" class="inline-block px-3.5 py-1 rounded-full bg-navy-900/90 border border-gold-500/40 text-gold-400 text-xs font-bold">
+                            جامعة طرابلس
+                        </span>
+                        <p class="text-xs text-parchment-200 mt-1">University of Tripoli</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. قسم "عن القسم" (About Section) ================= -->
+    <section id="about" class="py-20 bg-parchment-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span data-i18n="about_kicker" class="text-olive-600 font-bold text-sm tracking-wider uppercase">الهوية الأكاديمية</span>
+                <h2 data-i18n="about_title" class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">نبذة عن قسم التاريخ</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p data-i18n="about_subtitle" class="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">
+                    يُعد قسم التاريخ من الركائز العلمية الأساسية في كلية الآداب السواني بجامعة طرابلس، حيث يضطلع بدور محوري في ترسيخ الهوية الثقافية والوطنية وتطوير البحث التاريخي وفق أرقى المعايير الأكاديمية.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-parchment-200 mb-12">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <h3 class="text-2xl font-bold text-navy-900 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fas fa-university"></i>
+                            </span>
+                            <span data-i18n="about_history_title">التأسيس والدور العلمي في كلية الآداب السواني</span>
+                        </h3>
+                        <p data-i18n="about_p1" class="text-gray-700 leading-relaxed text-base">
+                            تأسس قسم التاريخ بكلية الآداب السواني (بموجب القرار رقم 308 لسنة 2000م، واستمر مقره في السواني عبر ضم جامعة الجفارة لجامعة طرابلس سنة 2005م ثم استعادة الكيان المستقل لكلية الآداب السواني بقرار وزارة التعليم العالي رقم 618 لسنة 2025م) لتأهيل كوادر وطنية متخصصة في العلوم الإنسانية والتاريخية.
+                        </p>
+                        <p data-i18n="about_p2" class="text-gray-700 leading-relaxed text-base">
+                            يتكون برنامج الليسانس من 8 فصول دراسية (121 إلى 124 وحدة دراسية) تجمع بين الحضارات القديمة، والتاريخ الإسلامي والوسيط، والتاريخ الحديث والمعاصر، ومناهج البحث وتحقيق الوثائق والمخطوطات.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-parchment-100 rounded-2xl p-6 border border-parchment-200 space-y-4">
+                        <h4 data-i18n="about_careers_title" class="font-bold text-navy-900 text-lg border-b border-parchment-300 pb-2">مجالات عمل الخريجين</h4>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fas fa-check-circle text-olive-600 shrink-0"></i>
+                                <span data-i18n="about_career_1">التدريس في مؤسسات التعليم العام والعالي.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fas fa-check-circle text-olive-600 shrink-0"></i>
+                                <span data-i18n="about_career_2">الأرشيف والمراكز التاريخية ودار المحفوظات.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fas fa-check-circle text-olive-600 shrink-0"></i>
+                                <span data-i18n="about_career_3">المتاحف وإدارة التراث والآثار والسياحة الثقافية.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fas fa-check-circle text-olive-600 shrink-0"></i>
+                                <span data-i18n="about_career_4">الإعلام الوثائقي، النشر، والسلك الدبلوماسي.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-parchment-200 hover:shadow-xl hover:border-gold-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 data-i18n="vision_title" class="text-xl font-bold text-navy-900 mb-3">رؤية القسم</h3>
+                    <p data-i18n="vision_desc" class="text-gray-600 leading-relaxed text-sm sm:text-base">
+                        الريادة والتميز في التعليم والبحث التاريخي على المستوى الوطني والإقليمي، وتخريج كفاءات علمية قادرة على قراءة التاريخ بوعي نقدي يخدم التنمية المجتمعية ويحفظ التراث الوطني الليبي.
+                    </p>
+                </div>
+
+                <div class="bg-navy-900 text-white rounded-3xl p-8 shadow-lg border border-gold-500/40 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3 data-i18n="mission_title" class="text-xl font-bold text-gold-400 mb-3">رسالة القسم</h3>
+                    <p data-i18n="mission_desc" class="text-parchment-200 leading-relaxed text-sm sm:text-base">
+                        تقديم برامج أكاديمية رصينة في مختلف فروع التاريخ، وتنمية مهارات التحليل والاستنتاج لدى الطلاب، وتشجيع الأبحاث العلمية التي توثق تاريخ ليبيا والأمة الإسلامية والحضارة الإنسانية.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-parchment-200 hover:shadow-xl hover:border-gold-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-olive-600 text-white flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 data-i18n="goals_title" class="text-xl font-bold text-navy-900 mb-3">أهداف القسم</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm sm:text-base">
+                        <li class="flex items-start gap-2">
+                            <span class="text-olive-600 font-bold">•</span>
+                            <span data-i18n="goal_1">إكساب الطالب أصول منهج البحث وتحقيق الوثائق.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-olive-600 font-bold">•</span>
+                            <span data-i18n="goal_2">إبراز تاريخ ليبيا عبر العصور وحضارات العالم.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-olive-600 font-bold">•</span>
+                            <span data-i18n="goal_3">تأهيل الطلاب لسوق العمل والدراسات العليا.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 4. قسم "البرامج والمقررات الدراسية" (Curriculum) ================= -->
+    <section id="curriculum" class="py-20 bg-parchment-100 border-y border-parchment-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-i18n="curr_kicker" class="text-olive-600 font-bold text-sm tracking-wider uppercase">الخطة الدراسية (الفصول 1 - 8 • الدليل الشامل للطالب)</span>
+                <h2 data-i18n="curr_title" class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">البرامج والمقررات الدراسية</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p data-i18n="curr_subtitle" class="text-gray-600 mt-4 text-base">
+                    المقررات المستخلصة من الدليل الأكاديمي الشامل للطالب الجديد لقسم التاريخ بكلية الآداب السواني موزعة على الفصول الدراسية الثمانية مع الرمز والوحدات والمتطلب المسبق.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-parchment-200 mb-8">
+                <div class="grid md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-5 relative">
+                        <i class="fas fa-search absolute top-1/2 -translate-y-1/2 start-4 text-gray-400"></i>
+                        <input type="text" id="course-search" data-i18n-placeholder="course_search_ph" placeholder="ابحث باسم المقرر أو رمزه (مثال: HIS1301، تاريخ ليبيا)..." 
+                               class="w-full ps-11 pe-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                    </div>
+                    
+                    <div class="md:col-span-7 flex flex-wrap items-center gap-2">
+                        <span data-i18n="spec_label" class="text-xs font-bold text-gray-500 me-1">التخصص الدقيق:</span>
+                        <button type="button" data-spec="all" data-i18n="filter_all" class="spec-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition">الكل</button>
+                        <button type="button" data-spec="libya" data-i18n="spec_libya" class="spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">تاريخ ليبيا</button>
+                        <button type="button" data-spec="ancient" data-i18n="spec_ancient" class="spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">التاريخ القديم</button>
+                        <button type="button" data-spec="islamic" data-i18n="spec_islamic" class="spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">التاريخ الإسلامي والوسيط</button>
+                        <button type="button" data-spec="modern" data-i18n="spec_modern" class="spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">الحديث والمعاصر</button>
+                        <button type="button" data-spec="methods" data-i18n="spec_methods" class="spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">مناهج البحث ومشروع التخرج</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex overflow-x-auto pb-3 mb-4 gap-2 no-scrollbar" id="semester-tabs">
+                <button type="button" data-sem="all" data-i18n="sem_all" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-500 text-navy-950 shadow-sm transition">الكل</button>
+                <button type="button" data-sem="1" data-i18n="sem_1" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الأول</button>
+                <button type="button" data-sem="2" data-i18n="sem_2" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الثاني</button>
+                <button type="button" data-sem="3" data-i18n="sem_3" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الثالث</button>
+                <button type="button" data-sem="4" data-i18n="sem_4" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الرابع</button>
+                <button type="button" data-sem="5" data-i18n="sem_5" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الخامس</button>
+                <button type="button" data-sem="6" data-i18n="sem_6" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل السادس</button>
+                <button type="button" data-sem="7" data-i18n="sem_7" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل السابع</button>
+                <button type="button" data-sem="8" data-i18n="sem_8" class="sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition">الفصل الثامن</button>
+            </div>
+
+            <div id="semester-summary-bar" class="mb-6 bg-navy-900 text-white rounded-2xl px-5 py-3.5 border border-gold-500/30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5">
+                    <i class="fas fa-layer-group text-gold-400"></i>
+                    <span id="semester-summary-title" class="font-bold text-gold-400">جميع الفصول الدراسية (1 - 8)</span>
+                </div>
+                <div id="semester-summary-stats" class="text-parchment-200 font-medium">
+                    إجمالي المقررات في الدليل: 46 مقرراً (121 - 124 وحدة للتخرج)
+                </div>
+            </div>
+
+            <div id="courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div id="no-courses-msg" class="hidden text-center py-12 bg-white rounded-3xl border border-parchment-200">
+                <i class="fas fa-search text-4xl text-gray-300 mb-3"></i>
+                <p data-i18n="no_courses_msg" class="text-gray-600 font-semibold">عذراً، لا توجد مقررات تطابق خيارات البحث الحالية.</p>
+                <button type="button" id="reset-filters-btn" data-i18n="reset_filters" class="mt-4 px-5 py-2 rounded-xl bg-navy-900 text-gold-400 text-sm font-bold hover:bg-navy-800 transition">إعادة ضبط الفلاتر</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 5. قسم "أعضاء هيئة التدريس" (Faculty Section) ================= -->
+    <section id="faculty" class="py-20 bg-parchment-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-i18n="faculty_kicker" class="text-olive-600 font-bold text-sm tracking-wider uppercase">النخبة الأكاديمية</span>
+                <h2 data-i18n="faculty_title" class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">أعضاء هيئة التدريس</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p data-i18n="faculty_subtitle" class="text-gray-600 mt-4 text-base">
+                    يضم قسم التاريخ بكلية الآداب السواني نخبة متميزة من الأساتذة والباحثين المتخصصين في شتى الحقب التاريخية، ملتزمين بتقديم الدعم العلمي والإرشاد الأكاديمي للطلاب.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-parchment-200 mb-10">
+                <div class="grid md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-6 relative">
+                        <i class="fas fa-search absolute top-1/2 -translate-y-1/2 start-4 text-gray-400"></i>
+                        <input type="text" id="faculty-search" data-i18n-placeholder="faculty_search_ph" placeholder="ابحث باسم الأستاذ أو التخصص الدقيق..." 
+                               class="w-full ps-11 pe-4 py-2.5 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                    </div>
+                    <div class="md:col-span-6 flex flex-wrap items-center gap-2">
+                        <span data-i18n="spec_short_label" class="text-xs font-bold text-gray-500 me-1">التخصص:</span>
+                        <button type="button" data-fspec="all" data-i18n="filter_all" class="fspec-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition">الكل</button>
+                        <button type="button" data-fspec="libya" data-i18n="spec_libya" class="fspec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">تاريخ ليبيا</button>
+                        <button type="button" data-fspec="islamic" data-i18n="spec_islamic_short" class="fspec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">التاريخ الإسلامي</button>
+                        <button type="button" data-fspec="ancient" data-i18n="spec_ancient" class="fspec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">التاريخ القديم</button>
+                        <button type="button" data-fspec="modern" data-i18n="spec_modern" class="fspec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition">الحديث والمعاصر</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="faculty-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+            <div id="no-faculty-msg" class="hidden text-center py-10 bg-white rounded-3xl border border-parchment-200">
+                <p data-i18n="no_faculty_msg" class="text-gray-600 font-semibold">لا يوجد أعضاء هيئة تدريس مطابقون لخيارات البحث.</p>
+            </div>
+
+            <!-- قسم أنشطة أعضاء هيئة التدريس بالقسم -->
+            <div id="faculty-activities" class="mt-16 pt-12 border-t border-parchment-200">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span data-i18n="activities_kicker" class="text-olive-600 font-bold text-xs sm:text-sm tracking-wider uppercase">المشاركات العلمية والندوات</span>
+                        <h3 data-i18n="activities_title" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">أنشطة أعضاء هيئة التدريس بالقسم</h3>
+                        <p data-i18n="activities_subtitle" class="text-gray-600 text-sm mt-2 max-w-2xl">
+                            توثيق لمشاركات أساتذة قسم التاريخ بكلية الآداب السواني في الملتقيات والمؤتمرات والأنشطة البحثية والثقافية.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="activities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 6. قسم "لوحة الإعلانات والأخبار" (Announcements) ================= -->
+    <section id="announcements" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-islamic-pattern opacity-40"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span data-i18n="news_kicker" class="text-gold-400 font-bold text-sm tracking-wider uppercase">المستجدات الأكاديمية</span>
+                    <h2 data-i18n="news_title" class="text-3xl sm:text-4xl font-extrabold text-white mt-2">لوحة الإعلانات والأخبار</h2>
+                    <div class="w-24 h-1 bg-gold-500 mt-4 rounded-full"></div>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="news-filters">
+                    <button type="button" data-cat="all" data-i18n="filter_all" class="news-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition">الكل</button>
+                    <button type="button" data-cat="exams" data-i18n="cat_exams" class="news-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-gray-200 hover:bg-navy-700 border border-navy-700 transition">امتحانات</button>
+                    <button type="button" data-cat="seminars" data-i18n="cat_seminars" class="news-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-gray-200 hover:bg-navy-700 border border-navy-700 transition">ندوات علمية</button>
+                    <button type="button" data-cat="admin" data-i18n="cat_admin" class="news-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-gray-200 hover:bg-navy-700 border border-navy-700 transition">إعلانات إدارية</button>
+                </div>
+            </div>
+
+            <div id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div class="mt-12 bg-gradient-to-l from-navy-800 via-navy-800/95 to-[#1877F2]/25 rounded-3xl p-6 sm:p-8 border border-[#1877F2]/40 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-start gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center text-3xl shrink-0 shadow-lg shadow-[#1877F2]/30">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/40 text-blue-300 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                            <span data-i18n="fb_banner_badge">البث الإخباري الفوري للقسم</span>
+                        </div>
+                        <h3 data-i18n="fb_banner_title" class="text-xl sm:text-2xl font-extrabold text-white">تابع التحديثات اليومية والجداول والنتائج الفورية</h3>
+                        <p data-i18n="fb_banner_desc" class="text-parchment-200 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                            لضمان عدم فوات أي إعلان عاجل حول مواعيد المحاضرات، الجداول الدراسية، أو النتائج الفورية، ندعو جميع طلاب قسم التاريخ بكلية الآداب السواني لمتابعة صفحتنا الرسمية المعتمدة على فيسبوك.
+                        </p>
+                    </div>
+                </div>
+                <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" class="w-full lg:w-auto shrink-0 px-7 py-4 rounded-2xl bg-[#1877F2] hover:bg-blue-600 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-[#1877F2]/30 flex items-center justify-center gap-2.5">
+                    <i class="fab fa-facebook-square text-xl"></i>
+                    <span data-i18n="fb_banner_btn">الانتقال إلى صفحة القسم</span>
+                    <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 7. قسم "المكتبة الرقمية ومصادر البحث" (Digital Library) ================= -->
+    <section id="library" class="py-20 bg-parchment-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span data-i18n="lib_kicker" class="text-olive-600 font-bold text-sm tracking-wider uppercase">بوابة الباحثين والطلاب</span>
+                <h2 data-i18n="lib_title" class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">الأرشيف الرقمي ومصادر البحث</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                <p data-i18n="lib_subtitle" class="text-gray-600 mt-4 text-base">
+                    مجموعة منتقاة من قواعد البيانات التاريخية، والمراكز البحثية الليبية، وأدلة كتابة بحوث التخرج لمساعدة طلاب القسم في دراساتهم.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-parchment-100 text-gold-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 data-i18n="lib_1_title" class="text-lg font-bold text-navy-900 mb-2">المركز الليبي للمحفوظات والدراسات التاريخية</h3>
+                        <p data-i18n="lib_1_desc" class="text-gray-600 text-xs leading-relaxed mb-4">
+                            مرجع أساسي للوثائق التاريخية، وروايات الجهاد الليبي، والدوريات المتخصصة في تاريخ ليبيا.
+                        </p>
+                    </div>
+                    <button type="button" onclick="showToast(t('toast_archive'))" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 text-xs font-bold hover:bg-navy-800 transition flex items-center justify-center gap-2">
+                        <span data-i18n="btn_browse_source">تصفح المصدر</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-parchment-100 text-olive-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3 data-i18n="lib_2_title" class="text-lg font-bold text-navy-900 mb-2">المكتبة الرقمية للمخطوطات العربية</h3>
+                        <p data-i18n="lib_2_desc" class="text-gray-600 text-xs leading-relaxed mb-4">
+                            فهارس رقمية ومخطوطات نادرة في التاريخ الإسلامي، التراجم، والرحلات المغاربية والأندلسية.
+                        </p>
+                    </div>
+                    <button type="button" onclick="showToast(t('toast_manuscripts'))" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 text-xs font-bold hover:bg-navy-800 transition flex items-center justify-center gap-2">
+                        <span data-i18n="btn_browse_index">تصفح الفهرس</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-parchment-100 text-gold-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 data-i18n="lib_3_title" class="text-lg font-bold text-navy-900 mb-2">دليل وقوالب مشاريع التخرج</h3>
+                        <p data-i18n="lib_3_desc" class="text-gray-600 text-xs leading-relaxed mb-4">
+                            الضوابط المنهجية والقوالب المعتمدة في قسم التاريخ بكلية الآداب السواني لتوثيق المصادر والهوامش.
+                        </p>
+                    </div>
+                    <button type="button" onclick="showToast(t('toast_guide'))" class="w-full py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold hover:bg-gold-400 transition flex items-center justify-center gap-2">
+                        <span data-i18n="btn_download_guide">تحميل الدليل (PDF)</span>
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-parchment-100 text-olive-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <h3 data-i18n="lib_4_title" class="text-lg font-bold text-navy-900 mb-2">أطلس الخرائط التاريخية</h3>
+                        <p data-i18n="lib_4_desc" class="text-gray-600 text-xs leading-relaxed mb-4">
+                            مجموعة خرائط تفاعلية توضح الامتداد الجغرافي للحضارات القديمة والفتوحات الإسلامية وتاريخ ليبيا.
+                        </p>
+                    </div>
+                    <button type="button" onclick="showToast(t('toast_atlas'))" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 text-xs font-bold hover:bg-navy-800 transition flex items-center justify-center gap-2">
+                        <span data-i18n="btn_view_maps">استعراض الخرائط</span>
+                        <i class="fas fa-map-marked-alt"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. قسم "تواصل معنا" ونموذج الاستفسارات ================= -->
+    <section id="contact" class="py-20 bg-parchment-100 border-t border-parchment-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-lg border border-parchment-200 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <div class="lg:col-span-5 bg-navy-900 text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 bg-islamic-pattern opacity-30"></div>
+                        <div class="relative space-y-6">
+                            <div>
+                                <span data-i18n="contact_kicker" class="text-gold-400 text-xs font-bold uppercase tracking-wider">ابقَ على تواصل</span>
+                                <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-extrabold mt-1">مكتب شؤون القسم</h2>
+                                <p data-i18n="contact_desc" class="text-parchment-200 text-sm mt-3 leading-relaxed">
+                                    نرحب باستفسارات الطلاب، الباحثين، والزوار حول البرامج الدراسية، المعادلات، والأنشطة العلمية لقسم التاريخ.
+                                </p>
+                            </div>
+
+                            <div class="space-y-5 pt-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-map-marker-alt text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 data-i18n="contact_loc_label" class="font-bold text-sm text-gold-400">الموقع الجغرافي</h4>
+                                        <p data-i18n="contact_loc_val" class="text-xs sm:text-sm text-gray-200 mt-1">كلية الآداب السواني - جامعة طرابلس، مبنى الأقسام العلمية، السواني، ليبيا.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-envelope text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 data-i18n="contact_email_label" class="font-bold text-sm text-gold-400">البريد الإلكتروني الرسمي</h4>
+                                        <p class="text-xs sm:text-sm text-gray-200 mt-1">history.swani@uot.edu.ly</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-clock text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 data-i18n="contact_hours_label" class="font-bold text-sm text-gold-400">ساعات العمل والإرشاد</h4>
+                                        <p data-i18n="contact_hours_val" class="text-xs sm:text-sm text-gray-200 mt-1">الأحد إلى الخميس: 08:30 صباحاً – 02:30 ظهراً</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-navy-800/90 border border-[#1877F2]/40 space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 shadow">
+                                            <i class="fab fa-facebook-f text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 data-i18n="fb_card_title" class="font-bold text-sm text-white">الصفحة الرسمية على فيسبوك</h4>
+                                            <p data-i18n="fb_card_sub" class="text-[11px] text-blue-300">قسم التاريخ • كلية الآداب السواني</p>
+                                        </div>
+                                    </div>
+                                    <p data-i18n="fb_card_desc" class="text-xs text-gray-300 leading-relaxed">
+                                        تابع آخر الأخبار والإعلانات الرسمية وتواصل معنا مباشرة عبر منصتنا المعتمدة على فيسبوك.
+                                    </p>
+                                    <div class="flex items-center gap-2 pt-1">
+                                        <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-[#1877F2] hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                            <span data-i18n="btn_visit_page">زيارة الصفحة</span>
+                                            <i class="fas fa-external-link-alt text-[10px]"></i>
+                                        </a>
+                                        <button type="button" onclick="copyText('https://www.facebook.com/profile.php?id=100063929930391', t('toast_fb_copied'))" title="نسخ رابط الصفحة" class="py-2 px-3 rounded-xl bg-navy-900 hover:bg-gold-500 text-gold-400 hover:text-navy-950 border border-gold-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                            <i class="fas fa-copy"></i>
+                                            <span data-i18n="btn_copy_link">نسخ الرابط</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative pt-8 mt-8 border-t border-navy-800 flex items-center gap-3">
+                            <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="صفحة القسم على فيسبوك" class="w-10 h-10 rounded-xl bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center transition shadow">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#home" aria-label="تويتر" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 flex items-center justify-center transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#home" aria-label="تيليجرام" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-gold-400 flex items-center justify-center transition">
+                                <i class="fab fa-telegram-plane"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-8 sm:p-12">
+                        <h3 data-i18n="form_heading" class="text-2xl font-bold text-navy-900 mb-2">أرسل استفسارك أو مقترحك</h3>
+                        <p data-i18n="form_sub" class="text-gray-500 text-sm mb-6">سيتم الرد على رسالتك عبر البريد الإلكتروني من قبل منسق شؤون الطلبة بالقسم.</p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" data-i18n="form_name" class="block text-xs font-bold text-navy-900 mb-2">الاسم الكامل *</label>
+                                    <input type="text" id="sender-name" required data-i18n-placeholder="form_name_ph" placeholder="أدخل اسمك الثلاثي"
+                                           class="w-full px-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="sender-id" data-i18n="form_id" class="block text-xs font-bold text-navy-900 mb-2">رقم القيد (للطلاب)</label>
+                                    <input type="text" id="sender-id" data-i18n-placeholder="form_id_ph" placeholder="مثال: 22104589"
+                                           class="w-full px-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-email" data-i18n="form_email" class="block text-xs font-bold text-navy-900 mb-2">البريد الإلكتروني *</label>
+                                    <input type="email" id="sender-email" required placeholder="example@domain.com"
+                                           class="w-full px-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="inquiry-type" data-i18n="form_topic" class="block text-xs font-bold text-navy-900 mb-2">موضوع الاستفسار</label>
+                                    <select id="inquiry-type" class="w-full px-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition">
+                                        <option value="academic" data-i18n="topic_academic">استفسار حول المقررات والتسجيل</option>
+                                        <option value="exams" data-i18n="topic_exams">الامتحانات والنتائج</option>
+                                        <option value="graduation" data-i18n="topic_graduation">مشاريع التخرج والإشراف</option>
+                                        <option value="general" data-i18n="topic_general">مقترح أو استفسار عام</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-msg" data-i18n="form_msg" class="block text-xs font-bold text-navy-900 mb-2">نص الرسالة *</label>
+                                <textarea id="sender-msg" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="اكتب تفاصيل استفسارك هنا بوضوح..."
+                                          class="w-full px-4 py-3 rounded-xl bg-parchment-50 border border-parchment-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-sm hover:bg-navy-800 transition shadow-md flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span data-i18n="form_submit">إرسال الرسالة إلى القسم</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= تذييل الصفحة (Footer) ================= -->
+    <footer class="bg-navy-950 text-gray-300 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
+                
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full bg-parchment-100 p-0.5 border-2 border-gold-500 overflow-hidden shrink-0 shadow-md">
+                            <img src="watermarked_img_17059565543116533228.jpg" alt="شعار قسم التاريخ - كلية الآداب السواني" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/F6EFE0/1B2432?text=History+Dept';"
+                                 class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div>
+                            <h3 data-i18n="footer_dept_name" class="text-white font-bold text-lg">قسم التاريخ</h3>
+                            <p data-i18n="footer_dept_sub" class="text-xs text-gold-400">كلية الآداب السواني • جامعة طرابلس</p>
+                        </div>
+                    </div>
+                    <p data-i18n="footer_desc" class="text-xs text-gray-400 leading-relaxed">
+                        مؤسسة أكاديمية تابعة لجامعة طرابلس تُعنى بتدريس العلوم التاريخية والحضارية وإعداد الباحثين المؤهلين لخدمة المجتمع الليبي وصون ذاكرته الوطنية.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://www.facebook.com/profile.php?id=100063929930391" target="_blank" rel="noopener noreferrer" aria-label="صفحة القسم على فيسبوك" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#1877F2]/20 hover:bg-[#1877F2] text-blue-300 hover:text-white border border-[#1877F2]/40 text-xs font-bold transition">
+                            <i class="fab fa-facebook-f"></i>
+                            <span data-i18n="footer_fb_btn">تابعنا على فيسبوك</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-2 gap-6">
+                    <div>
+                        <h4 data-i18n="footer_quick_links" class="text-white font-bold text-sm mb-4 border-s-4 border-gold-500 ps-3">روابط القسم</h4>
+                        <ul class="space-y-2.5 text-xs">
+                            <li><a href="#home" data-i18n="nav_home" class="hover:text-gold-400 transition">الرئيسية</a></li>
+                            <li><a href="#about" data-i18n="nav_about" class="hover:text-gold-400 transition">عن القسم</a></li>
+                            <li><a href="#curriculum" data-i18n="nav_curriculum" class="hover:text-gold-400 transition">البرامج الدراسية</a></li>
+                            <li><a href="#faculty" data-i18n="nav_faculty" class="hover:text-gold-400 transition">هيئة التدريس</a></li>
+                            <li><a href="#library" data-i18n="nav_research" class="hover:text-gold-400 transition">البحث العلمي</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 data-i18n="footer_uni_links" class="text-white font-bold text-sm mb-4 border-s-4 border-gold-500 ps-3">الكلية والجامعة</h4>
+                        <ul class="space-y-2.5 text-xs">
+                            <li><a href="https://uot.edu.ly/ars/" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_dean" class="hover:text-gold-400 transition">كلية الآداب السواني</a></li>
+                            <li><a href="https://sms.uot.edu.ly/ars" target="_blank" rel="noopener noreferrer" data-i18n="top_sms" class="hover:text-gold-400 transition">نظام التسجيل والدراسة</a></li>
+                            <li><a href="#announcements" data-i18n="footer_link_exams" class="hover:text-gold-400 transition">الأخبار والإعلانات</a></li>
+                            <li><a href="#contact" data-i18n="nav_contact" class="hover:text-gold-400 transition">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 flex flex-col sm:items-end text-start sm:text-end space-y-4">
+                    <div class="flex items-center sm:flex-row-reverse gap-3.5">
+                        <div class="w-16 h-16 rounded-full bg-white p-1.5 border-2 border-gold-500 overflow-hidden shrink-0 shadow-md flex items-center justify-center">
+                            <img src="شعار جامعة طرابلس.jpeg" alt="شعار جامعة طرابلس" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/1B2432?text=UOT';"
+                                 class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <h4 data-i18n="nav_uni_name" class="text-white font-bold text-base">جامعة طرابلس</h4>
+                            <p class="text-xs text-gold-400">University of Tripoli</p>
+                        </div>
+                    </div>
+                    <p data-i18n="footer_address" class="text-xs text-gray-400 leading-relaxed">
+                        كلية الآداب السواني - جامعة طرابلس، السواني، طرابلس - دولة ليبيا.
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-xs text-gold-400 bg-navy-900 px-3 py-2 rounded-xl border border-navy-800">
+                        <i class="fas fa-phone-alt"></i>
+                        <span dir="ltr">+218 21 000 0000</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-navy-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p data-i18n="footer_rights">© 2026 جميع الحقوق محفوظة لـ قسم التاريخ - كلية الآداب السواني - جامعة طرابلس.</p>
+                <p data-i18n="footer_guide_credit">مستمد من الدليل الأكاديمي الشامل للطالب الجديد (2026 - 2027م).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= نافذة منبثقة لعرض تفاصيل الإعلان أو النشاط (Modal) ================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gold-500/30 relative fade-in">
+            <button type="button" id="close-modal-btn" aria-label="إغلاق" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-parchment-100 text-navy-900 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-600 mb-3">تصنيف</span>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-navy-900 mb-2">عنوان التفاصيل</h3>
+            <p id="modal-meta" class="text-xs text-gray-500 mb-4 pb-3 border-b border-parchment-200">معلومات إضافية</p>
+            <div id="modal-body" class="text-sm text-gray-700 leading-relaxed space-y-3"></div>
+            <div class="mt-6 pt-4 border-t border-parchment-200 flex justify-end">
+                <button type="button" id="modal-ok-btn" data-i18n="modal_close" class="px-6 py-2.5 rounded-xl bg-navy-900 text-gold-400 text-xs font-bold hover:bg-navy-800 transition">إغلاق النافذة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= إشعار عائم (Toast Notification) ================= -->
+    <div id="toast-box" class="fixed bottom-6 end-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white border border-gold-500/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shrink-0">
+                <i class="fas fa-check"></i>
+            </div>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium">تمت العملية بنجاح</p>
+        </div>
+    </div>
+
+    <!-- ================= الكود البرمجي التفاعلي (JavaScript + ثنائي اللغة AR/EN) ================= -->
+    <script>
+        let currentLang = "ar";
+
+        const uiTranslations = {
+            ar: {
+                page_title: "قسم التاريخ | كلية الآداب السواني - جامعة طرابلس",
+                top_students: "الطلبة",
+                top_staff: "الأساتذة",
+                top_alumni: "الخريجون",
+                top_sms: "نظام التسجيل والدراسة",
+                top_faculty_portal: "بوابة كلية الآداب السواني",
+                nav_dept_title: "قسم التاريخ",
+                nav_faculty_sub: "كلية الآداب السواني",
+                nav_home: "الرئيسية",
+                nav_about: "عن القسم",
+                nav_curriculum: "البرامج الدراسية",
+                nav_faculty: "هيئة التدريس",
+                nav_research: "البحث العلمي",
+                nav_announcements: "الأخبار والإعلانات",
+                nav_library: "المكتبة والأرشيف",
+                nav_contact: "تواصل معنا",
+                nav_portal: "البوابة الإلكترونية",
+                nav_fb: "فيسبوك",
+                nav_uni_name: "جامعة طرابلس",
+                nav_uni_sub: "University of Tripoli",
+                fb_official_mobile: "صفحتنا الرسمية على فيسبوك",
+                hero_dept_badge: "قسم التاريخ",
+                hero_faculty_label: "كلية الآداب السواني",
+                hero_top_tag: "جامعة طرابلس • كلية الآداب السواني - قسم التاريخ",
+                hero_main_heading: 'نستقرئ <span class="text-gold-400 font-serif">عراقة الماضي</span><br>لنستشرف آفاق المستقبل',
+                hero_subtitle: "صرحٌ أكاديمي يُعنى بدراسة التاريخ الليبي والإسلامي والإنساني وفق مناهج البحث العلمي الرصين، لتأهيل باحثين ومؤرخين يسهمون في صون الذاكرة الوطنية وبناء الوعي الحضاري.",
+                hero_btn_plan: "الخطة الدراسية",
+                hero_btn_news: "لوحة الإعلانات",
+                hero_btn_fb: "صفحتنا على فيسبوك",
+                hero_quote: '"إنَّ التاريخ في ظاهره لا يزيد على إخبار عن الأيام والدول... وفي باطنه نظرٌ وتحقيق، وتعليلٌ للكائنات ومباديها دقيق."<span class="block text-[11px] font-sans not-italic text-gold-400 mt-1 font-bold">— عبد الرحمن بن خلدون</span>',
+                stat_semesters: "فصول دراسية",
+                stat_faculty_count: "عضو هيئة تدريس",
+                stat_units: "وحدة دراسية",
+                hero_uni_badge: "جامعة طرابلس",
+                about_kicker: "الهوية الأكاديمية",
+                about_title: "نبذة عن قسم التاريخ",
+                about_subtitle: "يُعد قسم التاريخ من الركائز العلمية الأساسية في كلية الآداب السواني بجامعة طرابلس، حيث يضطلع بدور محوري في ترسيخ الهوية الثقافية والوطنية وتطوير البحث التاريخي وفق أرقى المعايير الأكاديمية.",
+                about_history_title: "التأسيس والدور العلمي في كلية الآداب السواني",
+                about_p1: "تأسس قسم التاريخ بكلية الآداب السواني (بموجب القرار رقم 308 لسنة 2000م، واستمر مقره في السواني عبر ضم جامعة الجفارة لجامعة طرابلس سنة 2005م ثم استعادة الكيان المستقل لكلية الآداب السواني بقرار وزارة التعليم العالي رقم 618 لسنة 2025م) لتأهيل كوادر وطنية متخصصة في العلوم الإنسانية والتاريخية.",
+                about_p2: "يتكون برنامج الليسانس من 8 فصول دراسية (121 إلى 124 وحدة دراسية) تجمع بين الحضارات القديمة، والتاريخ الإسلامي والوسيط، والتاريخ الحديث والمعاصر، ومناهج البحث وتحقيق الوثائق والمخطوطات.",
+                about_careers_title: "مجالات عمل الخريجين",
+                about_career_1: "التدريس في مؤسسات التعليم العام والعالي.",
+                about_career_2: "الأرشيف والمراكز التاريخية ودار المحفوظات.",
+                about_career_3: "المتاحف وإدارة التراث والآثار والسياحة الثقافية.",
+                about_career_4: "الإعلام الوثائقي، النشر، والسلك الدبلوماسي.",
+                vision_title: "رؤية القسم",
+                vision_desc: "الريادة والتميز في التعليم والبحث التاريخي على المستوى الوطني والإقليمي، وتخريج كفاءات علمية قادرة على قراءة التاريخ بوعي نقدي يخدم التنمية المجتمعية ويحفظ التراث الوطني الليبي.",
+                mission_title: "رسالة القسم",
+                mission_desc: "تقديم برامج أكاديمية رصينة في مختلف فروع التاريخ، وتنمية مهارات التحليل والاستنتاج لدى الطلاب، وتشجيع الأبحاث العلمية التي توثق تاريخ ليبيا والأمة الإسلامية والحضارة الإنسانية.",
+                goals_title: "أهداف القسم",
+                goal_1: "إكساب الطالب أصول منهج البحث وتحقيق الوثائق.",
+                goal_2: "إبراز تاريخ ليبيا عبر العصور وحضارات العالم.",
+                goal_3: "تأهيل الطلاب لسوق العمل والدراسات العليا.",
+                curr_kicker: "الخطة الدراسية (الفصول 1 - 8 • الدليل الشامل للطالب)",
+                curr_title: "البرامج والمقررات الدراسية",
+                curr_subtitle: "المقررات المستخلصة من الدليل الأكاديمي الشامل للطالب الجديد لقسم التاريخ بكلية الآداب السواني موزعة على الفصول الدراسية الثمانية مع الرمز والوحدات والمتطلب المسبق.",
+                course_search_ph: "ابحث باسم المقرر أو رمزه (مثال: HIS1301، تاريخ ليبيا)...",
+                spec_label: "التخصص الدقيق:",
+                spec_short_label: "التخصص:",
+                filter_all: "الكل",
+                spec_libya: "تاريخ ليبيا",
+                spec_ancient: "التاريخ القديم",
+                spec_islamic: "التاريخ الإسلامي والوسيط",
+                spec_islamic_short: "التاريخ الإسلامي",
+                spec_modern: "الحديث والمعاصر",
+                spec_methods: "مناهج البحث ومشروع التخرج",
+                sem_all: "الكل",
+                sem_1: "الفصل الأول",
+                sem_2: "الفصل الثاني",
+                sem_3: "الفصل الثالث",
+                sem_4: "الفصل الرابع",
+                sem_5: "الفصل الخامس",
+                sem_6: "الفصل السادس",
+                sem_7: "الفصل السابع",
+                sem_8: "الفصل الثامن",
+                sem_meta: {
+                    all: { title: "جميع الفصول الدراسية (1 - 8)", stats: "46 مقرراً في الخطة المعتمدة • نصاب التخرج: 121 - 124 وحدة" },
+                    "1": { title: "الفصل الدراسي الأول", stats: "7 مقررات • 14 وحدة دراسية معتمدة" },
+                    "2": { title: "الفصل الدراسي الثاني", stats: "5 مقررات • 10 وحدات دراسية معتمدة" },
+                    "3": { title: "الفصل الدراسي الثالث", stats: "5 مقررات • 10 وحدات دراسية معتمدة" },
+                    "4": { title: "الفصل الدراسي الرابع", stats: "6 مقررات • 12 وحدة دراسية معتمدة" },
+                    "5": { title: "الفصل الدراسي الخامس", stats: "7 مقررات • 15 وحدة دراسية معتمدة" },
+                    "6": { title: "الفصل الدراسي السادس", stats: "6 مقررات • 12 وحدة دراسية معتمدة" },
+                    "7": { title: "الفصل الدراسي السابع", stats: "7 مقررات (متضمناً مشروع التخرج HIS7307) • 14 وحدة دراسية معتمدة" },
+                    "8": { title: "الفصل الدراسي الثامن", stats: "5 مقررات • 11 وحدة دراسية معتمدة" }
+                },
+                course_units_suffix: "وحدات",
+                course_unit_single: "وحدتان",
+                course_prereq_label: "المتطلب المسبق:",
+                course_no_prereq: "لا يوجد",
+                no_courses_msg: "عذراً، لا توجد مقررات تطابق خيارات البحث الحالية.",
+                reset_filters: "إعادة ضبط الفلاتر",
+                faculty_kicker: "النخبة الأكاديمية",
+                faculty_title: "أعضاء هيئة التدريس",
+                faculty_subtitle: "يضم قسم التاريخ بكلية الآداب السواني نخبة متميزة من الأساتذة والباحثين المتخصصين في شتى الحقب التاريخية، ملتزمين بتقديم الدعم العلمي والإرشاد الأكاديمي للطلاب.",
+                faculty_search_ph: "ابحث باسم الأستاذ أو التخصص الدقيق...",
+                no_faculty_msg: "لا يوجد أعضاء هيئة تدريس مطابقون لخيارات البحث.",
+                office_hours_label: "الساعات المكتبية:",
+                taught_courses_label: "المقررات الدراسية:",
+                activities_kicker: "المشاركات العلمية والندوات",
+                activities_title: "أنشطة أعضاء هيئة التدريس بالقسم",
+                activities_subtitle: "توثيق لمشاركات أساتذة قسم التاريخ بكلية الآداب السواني في الملتقيات والمؤتمرات والأنشطة البحثية والثقافية.",
+                activity_view_photos: "استعراض الصور والتفاصيل",
+                activity_photos_count: "صور النشاط",
+                news_kicker: "المستجدات الأكاديمية",
+                news_title: "لوحة الإعلانات والأخبار",
+                cat_exams: "امتحانات",
+                cat_seminars: "ندوات علمية",
+                cat_admin: "إعلانات إدارية",
+                read_more: "قراءة التفاصيل الكاملة",
+                modal_pub_prefix: "تاريخ النشر:",
+                modal_pub_suffix: "• قسم التاريخ - كلية الآداب السواني",
+                fb_banner_badge: "البث الإخباري الفوري للقسم",
+                fb_banner_title: "تابع التحديثات اليومية والجداول والنتائج الفورية",
+                fb_banner_desc: "لضمان عدم فوات أي إعلان عاجل حول مواعيد المحاضرات، الجداول الدراسية، أو النتائج الفورية، ندعو جميع طلاب قسم التاريخ بكلية الآداب السواني لمتابعة صفحتنا الرسمية المعتمدة على فيسبوك.",
+                fb_banner_btn: "الانتقال إلى صفحة القسم",
+                lib_kicker: "بوابة الباحثين والطلاب",
+                lib_title: "الأرشيف الرقمي ومصادر البحث",
+                lib_subtitle: "مجموعة منتقاة من قواعد البيانات التاريخية، والمراكز البحثية الليبية، وأدلة كتابة بحوث التخرج لمساعدة طلاب القسم في دراساتهم.",
+                lib_1_title: "المركز الليبي للمحفوظات والدراسات التاريخية",
+                lib_1_desc: "مرجع أساسي للوثائق التاريخية، وروايات الجهاد الليبي، والدوريات المتخصصة في تاريخ ليبيا.",
+                lib_2_title: "المكتبة الرقمية للمخطوطات العربية",
+                lib_2_desc: "فهارس رقمية ومخطوطات نادرة في التاريخ الإسلامي، التراجم، والرحلات المغاربية والأندلسية.",
+                lib_3_title: "دليل وقوالب مشاريع التخرج",
+                lib_3_desc: "الضوابط المنهجية والقوالب المعتمدة في قسم التاريخ بكلية الآداب السواني لتوثيق المصادر والهوامش.",
+                lib_4_title: "أطلس الخرائط التاريخية",
+                lib_4_desc: "مجموعة خرائط تفاعلية توضح الامتداد الجغرافي للحضارات القديمة والفتوحات الإسلامية وتاريخ ليبيا.",
+                btn_browse_source: "تصفح المصدر",
+                btn_browse_index: "تصفح الفهرس",
+                btn_download_guide: "تحميل الدليل (PDF)",
+                btn_view_maps: "استعراض الخرائط",
+                contact_kicker: "ابقَ على تواصل",
+                contact_title: "مكتب شؤون القسم",
+                contact_desc: "نرحب باستفسارات الطلاب، الباحثين، والزوار حول البرامج الدراسية، المعادلات، والأنشطة العلمية لقسم التاريخ.",
+                contact_loc_label: "الموقع الجغرافي",
+                contact_loc_val: "كلية الآداب السواني - جامعة طرابلس، مبنى الأقسام العلمية، السواني، ليبيا.",
+                contact_email_label: "البريد الإلكتروني الرسمي",
+                contact_hours_label: "ساعات العمل والإرشاد",
+                contact_hours_val: "الأحد إلى الخميس: 08:30 صباحاً – 02:30 ظهراً",
+                fb_card_title: "الصفحة الرسمية على فيسبوك",
+                fb_card_sub: "قسم التاريخ • كلية الآداب السواني",
+                fb_card_desc: "تابع آخر الأخبار والإعلانات الرسمية وتواصل معنا مباشرة عبر منصتنا المعتمدة على فيسبوك.",
+                btn_visit_page: "زيارة الصفحة",
+                btn_copy_link: "نسخ الرابط",
+                form_heading: "أرسل استفسارك أو مقترحك",
+                form_sub: "سيتم الرد على رسالتك عبر البريد الإلكتروني من قبل منسق شؤون الطلبة بالقسم.",
+                form_name: "الاسم الكامل *",
+                form_name_ph: "أدخل اسمك الثلاثي",
+                form_id: "رقم القيد (للطلاب)",
+                form_id_ph: "مثال: 22104589",
+                form_email: "البريد الإلكتروني *",
+                form_topic: "موضوع الاستفسار",
+                topic_academic: "استفسار حول المقررات والتسجيل",
+                topic_exams: "الامتحانات والنتائج",
+                topic_graduation: "مشاريع التخرج والإشراف",
+                topic_general: "مقترح أو استفسار عام",
+                form_msg: "نص الرسالة *",
+                form_msg_ph: "اكتب تفاصيل استفسارك هنا بوضوح...",
+                form_submit: "إرسال الرسالة إلى القسم",
+                footer_dept_name: "قسم التاريخ",
+                footer_dept_sub: "كلية الآداب السواني • جامعة طرابلس",
+                footer_desc: "مؤسسة أكاديمية تابعة لجامعة طرابلس تُعنى بتدريس العلوم التاريخية والحضارية وإعداد الباحثين المؤهلين لخدمة المجتمع الليبي وصون ذاكرته الوطنية.",
+                footer_fb_btn: "تابعنا على فيسبوك",
+                footer_quick_links: "روابط سريعة",
+                footer_uni_links: "الكلية والجامعة",
+                footer_link_dean: "كلية الآداب السواني",
+                footer_link_exams: "الأخبار والإعلانات",
+                footer_address: "كلية الآداب السواني - جامعة طرابلس، السواني، طرابلس - دولة ليبيا.",
+                footer_rights: "© 2026 جميع الحقوق محفوظة لـ قسم التاريخ - كلية الآداب السواني - جامعة طرابلس.",
+                footer_guide_credit: "مستمد من الدليل الأكاديمي الشامل للطالب الجديد (2026 - 2027م).",
+                modal_close: "إغلاق النافذة",
+                toast_archive: "جاري توجيهك إلى بوابة المركز الليبي للمحفوظات والدراسات التاريخية...",
+                toast_manuscripts: "تم فتح فهرس المخطوطات الرقمية لطلاب القسم.",
+                toast_guide: "تم بدء تحميل دليل وقوالب إعداد بحوث التخرج.",
+                toast_atlas: "جاري فتح أطلس الخرائط التاريخية التفاعلي...",
+                toast_fb_copied: "تم نسخ رابط صفحة القسم على فيسبوك بنجاح",
+                toast_copy_fail: "تعذر النسخ التلقائي، يرجى النسخ يدوياً."
+            },
+            en: {
+                page_title: "Department of History | Al-Swani Faculty of Arts - University of Tripoli",
+                top_students: "Students",
+                top_staff: "Faculty",
+                top_alumni: "Alumni",
+                top_sms: "Registration & Study System",
+                top_faculty_portal: "Al-Swani Faculty Portal",
+                nav_dept_title: "Department of History",
+                nav_faculty_sub: "Al-Swani Faculty of Arts",
+                nav_home: "Home",
+                nav_about: "About",
+                nav_curriculum: "Study Programs",
+                nav_faculty: "Faculty",
+                nav_research: "Scientific Research",
+                nav_announcements: "News & Notices",
+                nav_library: "Archive & Library",
+                nav_contact: "Contact",
+                nav_portal: "E-Portal",
+                nav_fb: "Facebook",
+                nav_uni_name: "University of Tripoli",
+                nav_uni_sub: "جامعة طرابلس",
+                fb_official_mobile: "Official Facebook Page",
+                hero_dept_badge: "Department of History",
+                hero_faculty_label: "Al-Swani Faculty of Arts",
+                hero_top_tag: "University of Tripoli • Al-Swani Faculty of Arts - Dept. of History",
+                hero_main_heading: 'Reading the <span class="text-gold-400 font-serif">Roots of the Past</span><br>To Shape Future Horizons',
+                hero_subtitle: "An academic department dedicated to Libyan, Islamic, and world history through rigorous research methodologies, preparing historians and researchers who safeguard national memory and civilizational awareness.",
+                hero_btn_plan: "Study Plan",
+                hero_btn_news: "Announcements",
+                hero_btn_fb: "Facebook Page",
+                hero_quote: '"History, in its outward form, is no more than information about political events, dynasties, and occurrences... while its inner meaning involves scrutiny, verification, and a fine explanation of causes and origins."<span class="block text-[11px] font-sans not-italic text-gold-400 mt-1 font-bold">— Ibn Khaldun</span>',
+                stat_semesters: "Semesters",
+                stat_faculty_count: "Faculty Members",
+                stat_units: "Credit Units",
+                hero_uni_badge: "University of Tripoli",
+                about_kicker: "Academic Identity",
+                about_title: "About the Department of History",
+                about_subtitle: "The Department of History is a core academic pillar at Al-Swani Faculty of Arts, University of Tripoli, fostering cultural and national identity and advancing historical scholarship.",
+                about_history_title: "Establishment & Academic Evolution at Al-Swani Faculty of Arts",
+                about_p1: "Established at Al-Swani Faculty of Arts (under Resolution No. 308 of 2000, maintaining its base in Al-Swani through the 2005 integration with University of Tripoli and regaining independent faculty status under Ministry of Higher Education Resolution No. 618 of 2025) to train specialists in the humanities and history.",
+                about_p2: "The Bachelor's program spans 8 regular semesters (121 to 124 credit units) covering ancient civilizations, Islamic and medieval history, modern and contemporary history, research methodology, and archival/manuscript studies.",
+                about_careers_title: "Career Pathways for Graduates",
+                about_career_1: "Teaching in general and higher education institutions.",
+                about_career_2: "Archives, historical research centers, and national records.",
+                about_career_3: "Museums, cultural heritage management, archaeology, and tourism.",
+                about_career_4: "Documentary media, publishing, and diplomatic affairs.",
+                vision_title: "Department Vision",
+                vision_desc: "Academic leadership and excellence in historical education and research nationally and regionally, graduating critical thinkers who serve community development and preserve Libyan heritage.",
+                mission_title: "Department Mission",
+                mission_desc: "Delivering rigorous academic programs across historical fields, cultivating analytical skills, and encouraging research documenting Libya, the Islamic world, and human civilization.",
+                goals_title: "Program Objectives",
+                goal_1: "Equipping students with historical research and archival methods.",
+                goal_2: "Highlighting Libyan history across eras alongside world civilizations.",
+                goal_3: "Preparing graduates for the workforce and postgraduate studies.",
+                curr_kicker: "Study Plan (Semesters 1 - 8 • Comprehensive Student Guide)",
+                curr_title: "Programs & Course Catalog",
+                curr_subtitle: "Courses extracted from the Comprehensive Student Guide for the Department of History at Al-Swani Faculty of Arts across all eight semesters, with codes, credit units, and prerequisites.",
+                course_search_ph: "Search by course name or code (e.g., HIS1301, Libya)...",
+                spec_label: "Specialization:",
+                spec_short_label: "Track:",
+                filter_all: "All",
+                spec_libya: "History of Libya",
+                spec_ancient: "Ancient History",
+                spec_islamic: "Islamic & Medieval History",
+                spec_islamic_short: "Islamic History",
+                spec_modern: "Modern & Contemporary",
+                spec_methods: "Methodology & Graduation Project",
+                sem_all: "All",
+                sem_1: "Semester 1",
+                sem_2: "Semester 2",
+                sem_3: "Semester 3",
+                sem_4: "Semester 4",
+                sem_5: "Semester 5",
+                sem_6: "Semester 6",
+                sem_7: "Semester 7",
+                sem_8: "Semester 8",
+                sem_meta: {
+                    all: { title: "All Semesters (1 - 8)", stats: "46 Courses in Approved Plan • Graduation Requirement: 121 - 124 Units" },
+                    "1": { title: "First Semester", stats: "7 Courses • 14 Credit Units" },
+                    "2": { title: "Second Semester", stats: "5 Courses • 10 Credit Units" },
+                    "3": { title: "Third Semester", stats: "5 Courses • 10 Credit Units" },
+                    "4": { title: "Fourth Semester", stats: "6 Courses • 12 Credit Units" },
+                    "5": { title: "Fifth Semester", stats: "7 Courses • 15 Credit Units" },
+                    "6": { title: "Sixth Semester", stats: "6 Courses • 12 Credit Units" },
+                    "7": { title: "Seventh Semester", stats: "7 Courses (including Graduation Project HIS7307) • 14 Credit Units" },
+                    "8": { title: "Eighth Semester", stats: "5 Courses • 11 Credit Units" }
+                },
+                course_units_suffix: "Units",
+                course_unit_single: "2 Units",
+                course_prereq_label: "Prerequisite:",
+                course_no_prereq: "None",
+                no_courses_msg: "Sorry, no courses match your current search or filter criteria.",
+                reset_filters: "Reset Filters",
+                faculty_kicker: "Academic Faculty",
+                faculty_title: "Faculty Members",
+                faculty_subtitle: "The Department of History at Al-Swani Faculty of Arts brings together dedicated professors and researchers across historical periods, supporting students academically and in research.",
+                faculty_search_ph: "Search by professor name or specialization...",
+                no_faculty_msg: "No faculty members match your search criteria.",
+                office_hours_label: "Office Hours:",
+                taught_courses_label: "Taught Courses:",
+                activities_kicker: "Scientific Forums & Conferences",
+                activities_title: "Faculty Activities & Events",
+                activities_subtitle: "Documentation of Department of History faculty participation in forums, conferences, and academic and cultural activities.",
+                activity_view_photos: "View Photos & Details",
+                activity_photos_count: "Event Photos",
+                news_kicker: "Academic Updates",
+                news_title: "Announcements & News",
+                cat_exams: "Exams",
+                cat_seminars: "Seminars",
+                cat_admin: "Administrative",
+                read_more: "Read Full Details",
+                modal_pub_prefix: "Published:",
+                modal_pub_suffix: "• Dept. of History - Al-Swani Faculty of Arts",
+                fb_banner_badge: "Live Department Feed",
+                fb_banner_title: "Follow Daily Updates, Schedules & Instant Results",
+                fb_banner_desc: "To stay informed about urgent notices, lecture schedules, and exam results, all Department of History students at Al-Swani Faculty of Arts are invited to follow our official Facebook page.",
+                fb_banner_btn: "Go to Facebook Page",
+                lib_kicker: "Student & Researcher Portal",
+                lib_title: "Digital Archive & Research Sources",
+                lib_subtitle: "Curated historical databases, Libyan research institutions, and graduation research guides to support department students.",
+                lib_1_title: "Libyan Center for Archives and Historical Studies",
+                lib_1_desc: "Primary reference for historical documents, Libyan resistance narratives, and specialized historical journals.",
+                lib_2_title: "Digital Library of Arabic Manuscripts",
+                lib_2_desc: "Digital catalogues and rare manuscripts in Islamic history, biographies, and Maghrebi & Andalusian travel literature.",
+                lib_3_title: "Graduation Project Guide & Templates",
+                lib_3_desc: "Methodological standards and approved templates in the Department of History for source citation and footnotes.",
+                lib_4_title: "Historical Maps Atlas",
+                lib_4_desc: "Interactive maps illustrating ancient civilizations, Islamic expansion, and the historical geography of Libya.",
+                btn_browse_source: "Browse Source",
+                btn_browse_index: "Browse Index",
+                btn_download_guide: "Download Guide (PDF)",
+                btn_view_maps: "View Maps",
+                contact_kicker: "Get in Touch",
+                contact_title: "Department Secretariat",
+                contact_desc: "We welcome inquiries from students, researchers, and visitors regarding study programs, course equivalencies, and academic events.",
+                contact_loc_label: "Location",
+                contact_loc_val: "Al-Swani Faculty of Arts - University of Tripoli, Academic Departments Building, Al-Swani, Libya.",
+                contact_email_label: "Official Email",
+                contact_hours_label: "Office & Advising Hours",
+                contact_hours_val: "Sunday – Thursday: 08:30 AM – 02:30 PM",
+                fb_card_title: "Official Facebook Page",
+                fb_card_sub: "Department of History • Al-Swani Faculty of Arts",
+                fb_card_desc: "Follow the latest news and official announcements and connect with us on our official Facebook page.",
+                btn_visit_page: "Visit Page",
+                btn_copy_link: "Copy Link",
+                form_heading: "Send an Inquiry or Suggestion",
+                form_sub: "Your message will be reviewed and answered by the department's student affairs coordinator.",
+                form_name: "Full Name *",
+                form_name_ph: "Enter your full name",
+                form_id: "Student ID (Optional)",
+                form_id_ph: "e.g., 22104589",
+                form_email: "Email Address *",
+                form_topic: "Inquiry Topic",
+                topic_academic: "Courses & Registration Inquiry",
+                topic_exams: "Exams & Results",
+                topic_graduation: "Graduation Projects & Supervision",
+                topic_general: "General Inquiry or Suggestion",
+                form_msg: "Message *",
+                form_msg_ph: "Write your inquiry clearly here...",
+                form_submit: "Send Message to Department",
+                footer_dept_name: "Department of History",
+                footer_dept_sub: "Al-Swani Faculty of Arts • University of Tripoli",
+                footer_desc: "An academic institution affiliated with the University of Tripoli dedicated to historical studies and preparing qualified researchers to serve Libya and safeguard its memory.",
+                footer_fb_btn: "Follow Us on Facebook",
+                footer_quick_links: "Quick Links",
+                footer_uni_links: "Faculty & University",
+                footer_link_dean: "Al-Swani Faculty Deanship",
+                footer_link_exams: "News & Notices",
+                footer_address: "Al-Swani Faculty of Arts - University of Tripoli, Al-Swani, Tripoli - Libya.",
+                footer_rights: "© 2026 All rights reserved to Department of History - Al-Swani Faculty of Arts - University of Tripoli.",
+                footer_guide_credit: "Based on the Comprehensive New Student Guide (2026 - 2027).",
+                modal_close: "Close Window",
+                toast_archive: "Redirecting to the Libyan Center for Archives and Historical Studies...",
+                toast_manuscripts: "Opened the Digital Arabic Manuscripts Index.",
+                toast_guide: "Started downloading the Graduation Research Guide & Templates.",
+                toast_atlas: "Opening the Interactive Historical Maps Atlas...",
+                toast_fb_copied: "Department Facebook page link copied to clipboard",
+                toast_copy_fail: "Auto-copy unavailable; please copy manually."
+            }
+        };
+
+        function t(key) {
+            return uiTranslations[currentLang][key] || uiTranslations.ar[key] || key;
+        }
+
+        // 1. بيانات المقررات الدراسية المستخلصة من "الدليل الشامل للطالب الجديد" (الفصول 1 إلى 8)
+        const coursesData = [
+            { code: "HIS1301", semester: "1", spec: "methods", credits: 2, prereq: null, name: { ar: "مقدمة في علم التاريخ", en: "Introduction to History" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "تعريف علم التاريخ ومفاهيمه الأساسية ومكانة الدراسات التاريخية في فهم تطور المجتمعات الإنسانية.", en: "Introduction to historical science, core concepts, and the role of history in understanding human societies." } },
+            { code: "HIS1302", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ حضارة وادي النيل", en: "History of the Nile Valley Civilization" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "دراسة نشأة حضارة وادي النيل القديمة، أنظمتها السياسية والإدارية، ومنجزاتها الفكرية والمعمارية.", en: "Study of ancient Nile Valley civilization, its political and administrative systems, and cultural achievements." } },
+            { code: "HIS1303", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ حضارة الرافدين", en: "History of Mesopotamia Civilization" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "استعراض الحضارات السومرية والأكدية والبابلية والآشورية في بلاد الرافدين وتأثيرها الحضاري.", en: "Survey of Sumerian, Akkadian, Babylonian, and Assyrian civilizations in Mesopotamia." } },
+            { code: "HIS1304", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ حضارة الشام", en: "History of the Levant Civilization" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "دراسة التطورات التاريخية والحضارية في بلاد الشام القديمة ومراكزها التجارية والثقافية.", en: "Historical and cultural developments across the ancient Levant and its trade and cultural centers." } },
+            { code: "HIS1305", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ الإغريق", en: "History of Greece" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "نشأة المدن اليونانية، النظام السياسي في أثينا وإسبارطة، الحروب الفارسية، والثقافة الإغريقية.", en: "Rise of Greek city-states, political systems in Athens and Sparta, Persian Wars, and Greek culture." } },
+            { code: "HIS1306", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ المغرب القديم", en: "History of the Ancient Maghreb" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "الأوضاع السكانية والاجتماعية والحضارية في المغرب القديم والنشاط الفينيقي والقرطاجي.", en: "Demographic, social, and cultural conditions in the ancient Maghreb and Phoenician-Carthaginian activity." } },
+            { code: "HIS1307", semester: "1", spec: "ancient", credits: 2, prereq: null, name: { ar: "تاريخ العرب القديم", en: "History of the Ancient Arabs" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "ممالك وحضارات شبه الجزيرة العربية القديمة قبل الإسلام وأحوالها السياسية والاقتصادية والاجتماعية.", en: "Pre-Islamic kingdoms and civilizations of the Arabian Peninsula and their political and economic life." } },
+
+            { code: "HIS2301", semester: "2", spec: "methods", credits: 2, prereq: "HIS1301", name: { ar: "أساسيات البحث التاريخي", en: "Fundamentals of Historical Research" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "المبادئ الأساسية للبحث التاريخي، تحديد الإشكالية، جمع المصادر، وتوثيق المعلومات علمياً.", en: "Core principles of historical research, problem formulation, source gathering, and scholarly documentation." } },
+            { code: "HIS2302", semester: "2", spec: "ancient", credits: 2, prereq: "HIS1305", name: { ar: "تاريخ الرومان", en: "History of Rome" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "تطور روما من الملكية إلى الجمهورية ثم الإمبراطورية الرومانية وتوسعها في حوض المتوسط.", en: "Evolution of Rome from monarchy to republic and empire, and its expansion around the Mediterranean." } },
+            { code: "HIS2303", semester: "2", spec: "islamic", credits: 2, prereq: "HIS1307", name: { ar: "تاريخ صدر الإسلام", en: "History of Early Islam" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "السيرة النبوية، قيام المجتمع والدولة الإسلامية في المدينة، وعصر الخلفاء الراشدين والفتوحات.", en: "Prophetic biography, establishment of the Islamic state in Madinah, and the Rashidun Caliphate." } },
+            { code: "HIS2304", semester: "2", spec: "libya", credits: 2, prereq: null, name: { ar: "تاريخ ليبيا القديم", en: "Ancient History of Libya" }, specLabel: { ar: "تاريخ ليبيا", en: "History of Libya" }, desc: { ar: "القبائل الليبية القديمة، الاستيطان الفينيقي والإغريقي، والوجود الروماني في المدن الليبية القديمة.", en: "Ancient Libyan tribes, Phoenician and Greek settlement, and Roman presence in ancient Libyan cities." } },
+            { code: "HIS2305", semester: "2", spec: "ancient", credits: 2, prereq: null, name: { ar: "التاريخ الهلنستي", en: "Hellenistic History" }, specLabel: { ar: "التاريخ القديم", en: "Ancient History" }, desc: { ar: "عصر الإسكندر الأكبر والممالك الهلنستية وما نتج عنه من تفاعل ثقافي بين الشرق والغرب.", en: "The era of Alexander the Great, Hellenistic kingdoms, and cultural synthesis between East and West." } },
+
+            { code: "HIS3301", semester: "3", spec: "islamic", credits: 2, prereq: "HIS2302", name: { ar: "تاريخ الدولة البيزنطية", en: "History of the Byzantine Empire" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "نشأة الإمبراطورية البيزنطية، نظمها الإدارية والدينية، وعلاقاتها بالفرس والعرب والمسلمين.", en: "Origins of the Byzantine Empire, its administrative and religious institutions, and relations with Persians and Muslims." } },
+            { code: "HIS3302", semester: "3", spec: "islamic", credits: 2, prereq: "HIS2303", name: { ar: "تاريخ الدولة الأموية", en: "History of the Umayyad Caliphate" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "قيام الدولة الأموية في دمشق، التنظيمات الإدارية والعسكرية، وحركة الفتوحات شرقاً وغرباً.", en: "Rise of the Umayyad Caliphate in Damascus, administrative and military systems, and expansion." } },
+            { code: "HIS3303", semester: "3", spec: "islamic", credits: 2, prereq: "HIS2303", name: { ar: "تاريخ الإسلام في أفريقيا", en: "History of Islam in Africa" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "انتشار الإسلام في القارة الأفريقية عبر الفتوحات والتجارة والرحلات والمراكز العلمية.", en: "Spread of Islam across Africa through conquests, trade routes, scholarly networks, and migration." } },
+            { code: "HIS3304", semester: "3", spec: "methods", credits: 2, prereq: "HIS2301", name: { ar: "الوثائق والمخطوطات", en: "Documents and Manuscripts" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "التعريف بالوثائق التاريخية والمخطوطات، أساليب حفظها وفهرستها، وقواعد التعامل معها.", en: "Introduction to historical documents and manuscripts, preservation, cataloging, and handling principles." } },
+            { code: "HIS3305", semester: "3", spec: "methods", credits: 2, prereq: "HIS2301", name: { ar: "أساسيات البحث التاريخي ب", en: "Fundamentals of Historical Research B" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "تعميق المهارات المنهجية في نقد الروايات التاريخية، مقارنة المصادر، وبناء الخطط البحثية.", en: "Advancing methodological skills in historical source criticism, comparison, and research design." } },
+
+            { code: "HIS4301", semester: "4", spec: "islamic", credits: 2, prereq: "HIS3302", name: { ar: "تاريخ المغرب الإسلامي", en: "History of the Islamic Maghreb" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "تاريخ المغرب الإسلامي منذ الفتح، والدول التي قامت فيه وأثرها الحضاري والسياسي.", en: "History of the Islamic Maghreb from the early conquests through successive dynasties and cultural life." } },
+            { code: "HIS4302", semester: "4", spec: "islamic", credits: 2, prereq: "HIS3301", name: { ar: "تاريخ أوروبا في العصور الوسطى", en: "History of Medieval Europe" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "الأوضاع السياسية والاجتماعية والاقتصادية في أوروبا الوسيطة والنظام الإقطاعي والكنيسة.", en: "Political, social, and economic conditions in medieval Europe, feudalism, and the Church." } },
+            { code: "HIS4303", semester: "4", spec: "islamic", credits: 2, prereq: "HIS3302", name: { ar: "تاريخ الدولة العباسية", en: "History of the Abbasid Caliphate" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "قيام الدولة العباسية، تطور نظم الحكم والإدارة، والحياة الفكرية والعلمية في العصر العباسي.", en: "Rise of the Abbasid Caliphate, governance and administration, and intellectual and scientific life." } },
+            { code: "HIS4304", semester: "4", spec: "methods", credits: 2, prereq: "HIS3305", name: { ar: "مناهج تفسير التاريخ", en: "Methods of Interpreting History" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "دراسة المدارس والاتجاهات الفكرية في تفسير الأحداث التاريخية وتحليل العوامل المؤثرة فيها.", en: "Study of historiographical schools and interpretive approaches to analyzing historical causation." } },
+            { code: "HIS4305", semester: "4", spec: "islamic", credits: 2, prereq: "HIS3302, HIS3303", name: { ar: "تاريخ العلاقات العربية الأفريقية", en: "History of Arab-African Relations" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "التفاعل التاريخي والثقافي والتجاري والاجتماعي بين العالم العربي والقارة الأفريقية.", en: "Historical, cultural, commercial, and social interactions between the Arab world and Africa." } },
+            { code: "HIS4306", semester: "4", spec: "libya", credits: 2, prereq: "HIS2304, HIS3302", name: { ar: "تاريخ ليبيا في العصر الوسيط", en: "History of Libya in the Middle Ages" }, specLabel: { ar: "تاريخ ليبيا", en: "History of Libya" }, desc: { ar: "تاريخ الأقاليم الليبية في العصر الإسلامي الوسيط ودورها في الربط بين المشرق والمغرب والصحراء.", en: "Medieval Islamic history of Libyan regions and their role connecting Mashriq, Maghreb, and the Sahara." } },
+
+            { code: "HIS5301", semester: "5", spec: "methods", credits: 2, prereq: "HIS4304", name: { ar: "مناهج تفسير التاريخ ب", en: "Methods of Interpreting History B" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "تطبيقات متقدمة في نقد التأويلات التاريخية وتوظيف المناهج المعاصرة في دراسة الظواهر.", en: "Advanced applications in evaluating historical interpretations and contemporary analytical approaches." } },
+            { code: "HIS5302", semester: "5", spec: "islamic", credits: 2, prereq: "HIS4301", name: { ar: "تاريخ المغرب الإسلامي ب", en: "History of the Islamic Maghreb B" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "استكمال دراسة التطورات السياسية والحضارية في المغرب الإسلامي خلال العصور الوسطى المتأخرة.", en: "Continuation of political and cultural developments in the Islamic Maghreb during the later Middle Ages." } },
+            { code: "HIS5303", semester: "5", spec: "islamic", credits: 3, prereq: "HIS4301, HIS4303", name: { ar: "تاريخ العرب في الأندلس", en: "History of Arabs in Al-Andalus" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "فتح الأندلس، عصر الإمارة والخلافة وملوك الطوائف، والازدهار الحضاري والأدبي والعلمي.", en: "Conquest of Al-Andalus, Emirate, Caliphate, and Taifa periods, and its cultural and scientific legacy." } },
+            { code: "HIS5304", semester: "5", spec: "islamic", credits: 2, prereq: "HIS3301, HIS4303", name: { ar: "تاريخ الوطن العربي الإسلامي بعد سقوط بغداد", en: "History of the Arab-Islamic World After the Fall of Baghdad" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "التحولات السياسية والاجتماعية في المشرق العربي بعد سقوط بغداد وظهور القوى الجديدة.", en: "Political and social shifts in the Arab East after the fall of Baghdad and emerging powers." } },
+            { code: "HIS5305", semester: "5", spec: "islamic", credits: 2, prereq: "HIS3301, HIS4303", name: { ar: "تاريخ العلاقات العربية الأوروبية في العصور الوسطى", en: "Arab-European Relations in the Middle Ages" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "العلاقات الدبلوماسية والتجارية والثقافية والحروب الصليبية بين العالم العربي وأوروبا الوسيطة.", en: "Diplomatic, commercial, and cultural relations and the Crusades between the Arab world and medieval Europe." } },
+            { code: "HIS5306", semester: "5", spec: "modern", credits: 2, prereq: "HIS4302", name: { ar: "تاريخ أوروبا الحديث", en: "Modern European History" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "عصر النهضة والإصلاح الديني، الكشوف الجغرافية، نشأة الدول القومية، والتحولات الأوروبية الحديثة.", en: "Renaissance, Reformation, voyages of discovery, rise of nation-states, and modern European shifts." } },
+            { code: "HIS5307", semester: "5", spec: "islamic", credits: 2, prereq: "HIS4303", name: { ar: "تاريخ الدولة الفاطمية", en: "History of the Fatimid Caliphate" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "نشأة الدولة الفاطمية في المغرب ثم انتقالها إلى مصر ونظمها السياسية والاجتماعية والثقافية.", en: "Origins of the Fatimid Caliphate in the Maghreb, move to Egypt, and its institutions and culture." } },
+
+            { code: "HIS6301", semester: "6", spec: "modern", credits: 2, prereq: "HIS5304", name: { ar: "تاريخ الدولة العثمانية", en: "History of the Ottoman Empire" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "نشأة الدولة العثمانية وتوسعها، نظام الحكم والإدارة، وعلاقاتها بالولايات العربية والقوى الدولية.", en: "Rise and expansion of the Ottoman Empire, governance and administration, and relations with Arab provinces." } },
+            { code: "HIS6302", semester: "6", spec: "islamic", credits: 2, prereq: "HIS4303, HIS5303", name: { ar: "تاريخ الحضارة العربية الإسلامية", en: "History of Arab-Islamic Civilization" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "مقومات الحضارة العربية الإسلامية، النظم الإدارية والمالية والقضائية، والعمارة والفنون.", en: "Foundations of Arab-Islamic civilization, administrative, financial, and judicial systems, art, and architecture." } },
+            { code: "HIS6303", semester: "6", spec: "islamic", credits: 2, prereq: "HIS4303, HIS5303", name: { ar: "تاريخ العلوم عند العرب", en: "History of Science Among the Arabs" }, specLabel: { ar: "التاريخ الإسلامي والوسيط", en: "Islamic & Medieval History" }, desc: { ar: "إسهامات العلماء العرب والمسلمين في الطب والفلك والرياضيات والكيمياء والجغرافيا وأثرها العالمي.", en: "Contributions of Arab and Muslim scholars in medicine, astronomy, mathematics, chemistry, and geography." } },
+            { code: "HIS6304", semester: "6", spec: "modern", credits: 2, prereq: "HIS4305, HIS5302, HIS5306", name: { ar: "تاريخ أفريقيا الحديث", en: "Modern History of Africa" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "التطورات السياسية والاجتماعية في أفريقيا الحديثة، التغلغل الاستعماري، وحركات المقاومة المبكرة.", en: "Modern African political and social developments, colonial penetration, and early resistance movements." } },
+            { code: "HIS6305", semester: "6", spec: "modern", credits: 2, prereq: "HIS5304, HIS5306", name: { ar: "تاريخ آسيا الحديث", en: "Modern History of Asia" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "الأوضاع السياسية والاقتصادية في قارة آسيا الحديثة وتأثير القوى الاستعمارية والتحديث فيها.", en: "Political and economic conditions in modern Asia and the impact of colonial powers and modernization." } },
+            { code: "HIS6306", semester: "6", spec: "methods", credits: 2, prereq: "UT2111", name: { ar: "مصطلحات ونصوص تاريخية إنجليزية", en: "English Historical Terms and Texts" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "اكتساب المصطلحات التاريخية المتخصصة باللغة الإنجليزية وقراءة وتحليل نصوص تاريخية مختارة.", en: "Mastering specialized English historical terminology and reading and analyzing selected historical texts." } },
+
+            { code: "HIS7301", semester: "7", spec: "modern", credits: 2, prereq: "HIS6301", name: { ar: "تاريخ المشرق العربي الحديث", en: "Modern History of the Arab Mashriq" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "التطورات السياسية والاجتماعية والفكرية في المشرق العربي خلال العصر الحديث.", en: "Political, social, and intellectual developments in the Arab Mashriq during the modern era." } },
+            { code: "HIS7302", semester: "7", spec: "modern", credits: 2, prereq: "HIS5302, HIS6301", name: { ar: "تاريخ المغرب العربي الحديث", en: "Modern History of the Arab Maghreb" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "أوضاع دول المغرب العربي في العصر الحديث، الإصلاحات، التحديات الاستعمارية، والحركات الوطنية.", en: "Modern history of Maghreb states, reforms, colonial challenges, and national movements." } },
+            { code: "HIS7303", semester: "7", spec: "libya", credits: 2, prereq: "HIS5302, HIS6301", name: { ar: "تاريخ ليبيا الحديث", en: "Modern History of Libya" }, specLabel: { ar: "تاريخ ليبيا", en: "History of Libya" }, desc: { ar: "تاريخ ليبيا في العهد العثماني الثاني، الغزو الإيطالي، وحركة الجهاد الوطني حتى الاستقلال.", en: "History of Libya under the second Ottoman era, Italian invasion, and national resistance up to independence." } },
+            { code: "HIS7304", semester: "7", spec: "modern", credits: 2, prereq: "HIS6304", name: { ar: "تاريخ أفريقيا المعاصر", en: "Contemporary History of Africa" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "حركات التحرر الوطني، نيل الاستقلال، وبناء الدول والتنمية في أفريقيا المعاصرة.", en: "National liberation movements, independence, state-building, and development in contemporary Africa." } },
+            { code: "HIS7305", semester: "7", spec: "modern", credits: 2, prereq: "HIS5306", name: { ar: "تاريخ أوروبا المعاصر", en: "Contemporary European History" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "الحربان العالميتان، الحرب الباردة، التكامل الأوروبي، والتحولات السياسية والاقتصادية في أوروبا المعاصرة.", en: "World Wars, Cold War, European integration, and political and economic shifts in contemporary Europe." } },
+            { code: "HIS7306", semester: "7", spec: "modern", credits: 2, prereq: "HIS5306, HIS6304", name: { ar: "تاريخ الأمريكتين", en: "History of the Americas" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "التطورات التاريخية والسياسية والاقتصادية في أمريكا الشمالية واللاتينية وعلاقاتها الدولية.", en: "Historical, political, and economic developments in North and Latin America and their international relations." } },
+            { code: "HIS7307", semester: "7", spec: "methods", credits: 2, prereq: "HIS3305, HIS5301", name: { ar: "مشروع التخرج", en: "Graduation Project" }, specLabel: { ar: "مناهج البحث ومشروع التخرج", en: "Methodology & Graduation Project" }, desc: { ar: "إعداد بحث تاريخي متكامل وفق الأصول المنهجية وتوثيق المصادر بإشراف عضو هيئة تدريس.", en: "Writing a complete historical research paper following scholarly methodology and source citation under faculty supervision." } },
+
+            { code: "HIS8301", semester: "8", spec: "modern", credits: 2, prereq: "HIS7301, HIS7302", name: { ar: "تاريخ العرب المعاصر", en: "Contemporary Arab History" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "القضايا السياسية والاجتماعية والتنموية في الوطن العربي المعاصر والعمل العربي المشترك.", en: "Political, social, and developmental issues in the contemporary Arab world and joint Arab action." } },
+            { code: "HIS8302", semester: "8", spec: "libya", credits: 2, prereq: "HIS7303", name: { ar: "تاريخ ليبيا المعاصر", en: "Contemporary History of Libya" }, specLabel: { ar: "تاريخ ليبيا", en: "History of Libya" }, desc: { ar: "تطورات الدولة الليبية الحديثة منذ الاستقلال، المؤسسات السياسية، والتحولات الاقتصادية والاجتماعية.", en: "Evolution of the modern Libyan state since independence, political institutions, and socioeconomic shifts." } },
+            { code: "HIS8303", semester: "8", spec: "modern", credits: 3, prereq: "HIS6305", name: { ar: "تاريخ آسيا المعاصر", en: "Contemporary History of Asia" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "النهضات الاقتصادية والتحولات الجيوسياسية في آسيا المعاصرة ومكانتها في النظام الدولي.", en: "Economic rises and geopolitical transformations in contemporary Asia and its role in global affairs." } },
+            { code: "HIS8304", semester: "8", spec: "modern", credits: 2, prereq: "HIS5306, HIS7301, HIS7302", name: { ar: "العلاقات العربية الأوروبية في العصور الحديثة", en: "Arab-European Relations in Modern Times" }, specLabel: { ar: "الحديث والمعاصر", en: "Modern & Contemporary" }, desc: { ar: "دراسة العلاقات الدبلوماسية والتجارية والثقافية بين العالم العربي وأوروبا في العصور الحديثة.", en: "Study of diplomatic, commercial, and cultural relations between the Arab world and Europe in modern times." } },
+            { code: "HIS8305", semester: "8", spec: "libya", credits: 2, prereq: "HIS6302, HIS7303", name: { ar: "تاريخ الحياة الثقافية في ليبيا", en: "History of Cultural Life in Libya" }, specLabel: { ar: "تاريخ ليبيا", en: "History of Libya" }, desc: { ar: "تطور التعليم والصحافة والأدب والفكر والزوايا والمراكز الثقافية في ليبيا وتأثيرها المجتمعي.", en: "Development of education, press, literature, thought, and cultural centers in Libya and their social impact." } }
+        ];
+
+        // 2. بيانات أعضاء هيئة التدريس (12 عضواً)
+        const facultyData = [
+            {
+                name: { ar: "أ.د. ماجدة الشرع", en: "Prof. Magda Al-Sharaa" },
+                role: { ar: "أستاذ دكتور", en: "Professor" },
+                isHead: true,
+                rank: { ar: "أستاذ • التاريخ الإسلامي", en: "Professor • Islamic History" },
+                spec: "islamic",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الإسلامي وتدريس مقرراته.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in Islamic history." },
+                courses: {
+                    ar: ["تاريخ صدر الإسلام (HIS2303)", "تاريخ الدولة الأموية (HIS3302)", "تاريخ الدولة العباسية (HIS4303)", "تاريخ الحضارة العربية الإسلامية (HIS6302)"],
+                    en: ["History of Early Islam (HIS2303)", "Umayyad Caliphate (HIS3302)", "Abbasid Caliphate (HIS4303)", "Arab-Islamic Civilization (HIS6302)"]
+                },
+                hours: { ar: "الأحد والثلاثاء: 10:00 - 12:00", en: "Sun & Tue: 10:00 AM - 12:00 PM" },
+                email: "m.alsharaa@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. ريم محمود محمد راشد", en: "Dr. Reem Mahmoud Mohamed Rashid" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الإسلامي", en: "PhD • Islamic History" },
+                spec: "islamic",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الإسلامي.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in Islamic history." },
+                courses: {
+                    ar: ["تاريخ الإسلام في أفريقيا (HIS3303)", "تاريخ المغرب الإسلامي (HIS4301)", "تاريخ المغرب الإسلامي ب (HIS5302)", "تاريخ الدولة الفاطمية (HIS5307)"],
+                    en: ["Islam in Africa (HIS3303)", "Islamic Maghreb (HIS4301)", "Islamic Maghreb B (HIS5302)", "Fatimid Caliphate (HIS5307)"]
+                },
+                hours: { ar: "الاثنين والأربعاء: 09:30 - 11:30", en: "Mon & Wed: 09:30 AM - 11:30 AM" },
+                email: "r.rashid@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. وفاء عوض سليم خليفة", en: "Dr. Wafaa Awad Salim Khalifa" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الإسلامي", en: "PhD • Islamic History" },
+                spec: "islamic",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الإسلامي.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in Islamic history." },
+                courses: {
+                    ar: ["تاريخ العرب في الأندلس (HIS5303)", "تاريخ الوطن العربي الإسلامي بعد سقوط بغداد (HIS5304)", "تاريخ العلوم عند العرب (HIS6303)", "تاريخ ليبيا في العصر الوسيط (HIS4306)"],
+                    en: ["Arabs in Al-Andalus (HIS5303)", "Arab-Islamic World After Baghdad (HIS5304)", "Science Among Arabs (HIS6303)", "Medieval History of Libya (HIS4306)"]
+                },
+                hours: { ar: "الثلاثاء والخميس: 10:00 - 12:00", en: "Tue & Thu: 10:00 AM - 12:00 PM" },
+                email: "w.khalifa@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. أيمن التويب", en: "Dr. Ayman Al-Tuwaib" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ القديم", en: "PhD • Ancient History" },
+                spec: "ancient",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصص في التاريخ القديم.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in ancient history." },
+                courses: {
+                    ar: ["مقدمة في علم التاريخ (HIS1301)", "تاريخ حضارة وادي النيل (HIS1302)", "تاريخ الإغريق (HIS1305)", "تاريخ ليبيا القديم (HIS2304)"],
+                    en: ["Introduction to History (HIS1301)", "Nile Valley Civilization (HIS1302)", "History of Greece (HIS1305)", "Ancient History of Libya (HIS2304)"]
+                },
+                hours: { ar: "الأحد والأربعاء: 11:00 - 01:00", en: "Sun & Wed: 11:00 AM - 01:00 PM" },
+                email: "a.altuwaib@uot.edu.ly",
+                icon: "fa-user-tie"
+            },
+            {
+                name: { ar: "د. آمال محمد محمود محجوب", en: "Dr. Amal Mohamed Mahmoud Mahjoub" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الحديث", en: "PhD • Modern History" },
+                spec: "modern",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الحديث.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in modern history." },
+                courses: {
+                    ar: ["تاريخ أوروبا الحديث (HIS5306)", "تاريخ الدولة العثمانية (HIS6301)", "تاريخ أفريقيا الحديث (HIS6304)", "تاريخ المغرب العربي الحديث (HIS7302)"],
+                    en: ["Modern European History (HIS5306)", "Ottoman Empire (HIS6301)", "Modern History of Africa (HIS6304)", "Modern History of Arab Maghreb (HIS7302)"]
+                },
+                hours: { ar: "الاثنين والأربعاء: 10:30 - 12:30", en: "Mon & Wed: 10:30 AM - 12:30 PM" },
+                email: "a.mahjoub@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "أ. بسمة ابولسين", en: "Inst. Basma Abu-Lsin" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "أستاذ • التاريخ الحديث", en: "Instructor • Modern History" },
+                spec: "modern",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الحديث.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in modern history." },
+                courses: {
+                    ar: ["تاريخ آسيا الحديث (HIS6305)", "تاريخ المشرق العربي الحديث (HIS7301)", "تاريخ ليبيا الحديث (HIS7303)", "مصطلحات ونصوص تاريخية إنجليزية (HIS6306)"],
+                    en: ["Modern History of Asia (HIS6305)", "Modern History of Arab Mashriq (HIS7301)", "Modern History of Libya (HIS7303)", "English Historical Terms & Texts (HIS6306)"]
+                },
+                hours: { ar: "الأحد والخميس: 09:00 - 11:00", en: "Sun & Thu: 09:00 AM - 11:00 AM" },
+                email: "b.abulsyn@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. إنتصار رحومه", en: "Dr. Intisar Rahouma" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ القديم", en: "PhD • Ancient History" },
+                spec: "ancient",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ القديم.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in ancient history." },
+                courses: {
+                    ar: ["تاريخ حضارة الرافدين (HIS1303)", "تاريخ المغرب القديم (HIS1306)", "تاريخ الرومان (HIS2302)", "التاريخ الهلنستي (HIS2305)"],
+                    en: ["Mesopotamia Civilization (HIS1303)", "Ancient Maghreb (HIS1306)", "History of Rome (HIS2302)", "Hellenistic History (HIS2305)"]
+                },
+                hours: { ar: "الاثنين والأربعاء: 11:00 - 01:00", en: "Mon & Wed: 11:00 AM - 01:00 PM" },
+                email: "i.rahouma@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. حسين عامر", en: "Dr. Hussein Amer" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ القديم", en: "PhD • Ancient History" },
+                spec: "ancient",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصص في التاريخ القديم.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in ancient history." },
+                courses: {
+                    ar: ["تاريخ حضارة الشام (HIS1304)", "تاريخ العرب القديم (HIS1307)", "تاريخ ليبيا القديم (HIS2304)", "تاريخ الدولة البيزنطية (HIS3301)"],
+                    en: ["Levant Civilization (HIS1304)", "Ancient Arabs (HIS1307)", "Ancient History of Libya (HIS2304)", "Byzantine Empire (HIS3301)"]
+                },
+                hours: { ar: "الثلاثاء والخميس: 09:30 - 11:30", en: "Tue & Thu: 09:30 AM - 11:30 AM" },
+                email: "h.amer@uot.edu.ly",
+                icon: "fa-user-tie"
+            },
+            {
+                name: { ar: "د. سعاد محمد عمر الجفال", en: "Dr. Suaad Mohamed Omar Al-Jaffal" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الحديث", en: "PhD • Modern History" },
+                spec: "modern",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الحديث.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in modern history." },
+                courses: {
+                    ar: ["تاريخ أفريقيا المعاصر (HIS7304)", "تاريخ أوروبا المعاصر (HIS7305)", "تاريخ الأمريكتين (HIS7306)", "تاريخ العرب المعاصر (HIS8301)"],
+                    en: ["Contemporary Africa (HIS7304)", "Contemporary Europe (HIS7305)", "History of the Americas (HIS7306)", "Contemporary Arab History (HIS8301)"]
+                },
+                hours: { ar: "الأحد والثلاثاء: 11:00 - 01:00", en: "Sun & Tue: 11:00 AM - 01:00 PM" },
+                email: "s.aljaffal@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. ربيعة أحمد المداح", en: "Dr. Rabia Ahmed Al-Maddah" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الإسلامي", en: "PhD • Islamic History" },
+                spec: "islamic",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ الإسلامي، وتدريس مادة تاريخ ليبيا العام في كلية التربية جنزور وكلية الاقتصاد والعلوم السياسية - جامعة طرابلس.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in Islamic history, and teaching General History of Libya at Janzour Faculty of Education and the Faculty of Economics and Political Science - University of Tripoli." },
+                courses: {
+                    ar: ["تاريخ العلاقات العربية الأفريقية (HIS4305)", "تاريخ العلاقات العربية الأوروبية في العصور الوسطى (HIS5305)", "الوثائق والمخطوطات (HIS3304)", "تاريخ ليبيا العام (كلية التربية جنزور وكلية الاقتصاد والعلوم السياسية - جامعة طرابلس)"],
+                    en: ["Arab-African Relations (HIS4305)", "Medieval Arab-European Relations (HIS5305)", "Documents & Manuscripts (HIS3304)", "General History of Libya (Janzour Faculty of Education & Faculty of Economics and Political Science - UOT)"]
+                },
+                hours: { ar: "الاثنين والخميس: 10:00 - 12:00", en: "Mon & Thu: 10:00 AM - 12:00 PM" },
+                email: "r.almaddah@uot.edu.ly",
+                icon: "fa-user-graduate"
+            },
+            {
+                name: { ar: "د. الدلولي مسعود الدلولي عوض", en: "Dr. Al-Dallouli Masoud Al-Dallouli Awad" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ الحديث", en: "PhD • Modern History" },
+                spec: "modern",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصص في التاريخ الحديث.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in modern history." },
+                courses: {
+                    ar: ["تاريخ ليبيا الحديث (HIS7303)", "تاريخ ليبيا المعاصر (HIS8302)", "تاريخ آسيا المعاصر (HIS8303)", "العلاقات العربية الأوروبية في العصور الحديثة (HIS8304)", "تاريخ الحياة الثقافية في ليبيا (HIS8305)"],
+                    en: ["Modern History of Libya (HIS7303)", "Contemporary History of Libya (HIS8302)", "Contemporary Asia (HIS8303)", "Modern Arab-European Relations (HIS8304)", "Cultural Life in Libya (HIS8305)"]
+                },
+                hours: { ar: "الأحد والأربعاء: 09:30 - 11:30", en: "Sun & Wed: 09:30 AM - 11:30 AM" },
+                email: "d.awad@uot.edu.ly",
+                icon: "fa-user-tie"
+            },
+            {
+                name: { ar: "د. نجلاء عبدالله إمحمد الزدام", en: "Dr. Najla Abdullah Emhamed Al-Zaddam" },
+                role: { ar: "عضو هيئة تدريس", en: "Faculty Member" },
+                isHead: false,
+                rank: { ar: "دكتور • التاريخ القديم", en: "PhD • Ancient History" },
+                spec: "ancient",
+                bio: { ar: "عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، متخصصة في التاريخ القديم.", en: "Faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, specializing in ancient history." },
+                courses: {
+                    ar: ["أساسيات البحث التاريخي (HIS2301)", "أساسيات البحث التاريخي ب (HIS3305)", "مناهج تفسير التاريخ (HIS4304)", "مناهج تفسير التاريخ ب (HIS5301)", "مشروع التخرج (HIS7307)"],
+                    en: ["Fundamentals of Historical Research (HIS2301)", "Historical Research B (HIS3305)", "Methods of Interpreting History (HIS4304)", "Interpreting History B (HIS5301)", "Graduation Project (HIS7307)"]
+                },
+                hours: { ar: "الثلاثاء والخميس: 11:00 - 01:00", en: "Tue & Thu: 11:00 AM - 01:00 PM" },
+                email: "n.alzaddam@uot.edu.ly",
+                icon: "fa-user-graduate"
+            }
+        ];
+
+        // 3. بيانات الإعلانات والأخبار (بعد حذف خبر ندوة السواني وضواحي طرابلس)
+        const newsData = [
+            {
+                id: 1,
+                category: "exams",
+                badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                date: { ar: "25 نوفمبر 2026", en: "November 25, 2026" },
+                catLabel: { ar: "امتحانات", en: "Exams" },
+                title: { ar: "إعلان جدول الامتحانات النصفية للفصل الدراسي الحالي", en: "Midterm Examination Schedule Announced" },
+                summary: { ar: "يُعلن مكتب الدراسة والامتحانات بقسم التاريخ عن اعتماد جدول الامتحانات النصفية لكافة الفصول الدراسية.", en: "The Study and Exams Office announces the approved midterm exam schedule across all semesters." },
+                details: { ar: "تبدأ الامتحانات النصفية يوم الأحد القادم في تمام الساعة التاسعة صباحاً بقاعات مبنى كلية الآداب السواني - جامعة طرابلس. يُرجى من جميع الطلاب إحضار بطاقة التعريف الجامعية والالتزام باللوائح التنظيمية للامتحانات.", en: "Midterm exams begin next Sunday at 9:00 AM in the halls of Al-Swani Faculty of Arts, University of Tripoli. Students must bring their university ID and follow exam regulations." }
+            },
+            {
+                id: 3,
+                category: "admin",
+                badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/30",
+                date: { ar: "10 نوفمبر 2026", en: "November 10, 2026" },
+                catLabel: { ar: "إعلانات إدارية", en: "Administrative" },
+                title: { ar: "اعتماد عناوين مشاريع التخرج لطلبة الفصل الثامن (HIS7307)", en: "Approval of Graduation Project Topics for Final-Year Students" },
+                summary: { ar: "على طلاب مشروع التخرج مراجعة لجنة مشاريع التخرج بالقسم لاستلام نماذج الموافقة وتحديد المشرفين.", en: "Graduation project students should contact the department committee to submit approved proposals and confirm supervisors." },
+                details: { ar: "نأمل من كافة الطلاب المسجلين لمقرر مشروع التخرج (HIS7307) التوجه إلى سكرتارية القسم خلال ساعات الدوام الرسمي لتسليم المقترح البحثي المعتمد من الأستاذ المشرف.", en: "Students registered for Graduation Project (HIS7307) are requested to visit the department secretariat during working hours to submit their supervisor-approved proposal." }
+            },
+            {
+                id: 4,
+                category: "seminars",
+                badgeColor: "bg-olive-500/30 text-emerald-200 border-olive-500/50",
+                date: { ar: "02 نوفمبر 2026", en: "November 2, 2026" },
+                catLabel: { ar: "ندوات علمية", en: "Seminars" },
+                title: { ar: "زيارة ميدانية لطلاب القسم إلى متحف السرايا الحمراء والمدينة القديمة", en: "Field Visit to Red Castle Museum & Tripoli Old City" },
+                summary: { ar: "في إطار الجانب التطبيقي لمقررات التاريخ القديم والإسلامي، ينظم القسم رحلة علمية لطلاب القسم.", en: "As part of practical training for ancient and Islamic history courses, the department organizes a field visit." },
+                details: { ar: "تهدف الزيارة إلى تعريف الطلاب بالشواهد المعمارية والأثرية في مدينة طرابلس القديمة. على الراغبين في المشاركة تسجيل أسمائهم لدى منسق النشاط الطلابي بالقسم.", en: "The visit introduces students to architectural and archaeological landmarks in Old Tripoli. Interested students should register with the student activities coordinator." }
+            },
+            {
+                id: 5,
+                category: "exams",
+                badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                date: { ar: "28 أكتوبر 2026", en: "October 28, 2026" },
+                catLabel: { ar: "امتحانات", en: "Exams" },
+                title: { ar: "فتح باب المراجعة للنتائج النهائية للفصل السابق", en: "Final Exam Grade Review Period Open" },
+                summary: { ar: "يُفتح باب تقديم طلبات المراجعة الموضوعية لمدة ثلاثة أيام عمل بمكتب الدراسة والامتحانات.", en: "Requests for objective grade review are open for three working days at the Study and Exams Office." },
+                details: { ar: "يمكن للطلاب الراغبين في تقديم طلبات المراجعة تعبئة النموذج المخصص بمكتب الدراسة والامتحانات بالكلية مصحوباً بإيصال التسجيل.", en: "Students wishing to submit a grade review request may complete the official form at the Study and Exams Office along with their registration receipt." }
+            },
+            {
+                id: 6,
+                category: "admin",
+                badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/30",
+                date: { ar: "20 أكتوبر 2026", en: "October 20, 2026" },
+                catLabel: { ar: "إعلانات إدارية", en: "Administrative" },
+                title: { ar: "تحديث الساعات المكتبية لأعضاء هيئة التدريس", en: "Updated Faculty Office & Advising Hours" },
+                summary: { ar: "تم نشر جدول الساعات المكتبية للإرشاد الأكاديمي في لوحة الإعلانات الرئيسية بالقسم.", en: "The updated academic advising and office hours schedule has been posted on the department notice board." },
+                details: { ar: "يدعو القسم جميع الطلاب إلى الاستفادة من الساعات المكتبية المخصصة للمرشدين الأكاديميين لمتابعة تحصيلهم العلمي وحل أي عقبات تواجههم في تسجيل المقررات.", en: "The department encourages all students to make use of faculty advising hours to track academic progress and resolve course registration questions." }
+            }
+        ];
+
+        // 4. بيانات أنشطة أعضاء هيئة التدريس بالقسم
+        const facultyActivitiesData = [
+            {
+                id: 101,
+                member: { ar: "د. ربيعة أحمد المداح", en: "Dr. Rabia Ahmed Al-Maddah" },
+                date: { ar: "نوفمبر 2026", en: "November 2026" },
+                tag: { ar: "ملتقى علمي", en: "Scientific Forum" },
+                title: {
+                    ar: "مشاركة الدكتورة ربيعة المداح في ملتقى العالم العربي الإسلامي",
+                    en: "Dr. Rabia Al-Maddah's Participation in the Arab-Islamic World Forum"
+                },
+                summary: {
+                    ar: "مشاركة علمية وبحثية للدكتورة ربيعة المداح في أعمال ملتقى العالم العربي الإسلامي، وتناول الروابط التاريخية والحضارية والمصادر والمخطوطات.",
+                    en: "Scholarly participation by Dr. Rabia Al-Maddah in the Arab-Islamic World Forum addressing historical and civilizational ties, sources, and manuscripts."
+                },
+                details: {
+                    ar: "شاركت الدكتورة ربيعة أحمد المداح، عضو هيئة التدريس بقسم التاريخ بكلية الآداب السواني - جامعة طرابلس، بفعالية في جلسات ملتقى العالم العربي الإسلامي، مقدمةً قراءة تاريخية ومنهجية حول التفاعل الحضاري والعلاقات التاريخية وأهمية توثيق المصادر والمخطوطات في خدمة الدراسات التاريخية المعاصرة.",
+                    en: "Dr. Rabia Ahmed Al-Maddah, faculty member at the Department of History, Al-Swani Faculty of Arts - University of Tripoli, actively participated in the Arab-Islamic World Forum, presenting historical and methodological insights on civilizational interaction and archival/manuscript documentation."
+                },
+                photos: [
+                    {
+                        url: "https://placehold.co/800x480/1B2432/D4AC68?text=Arab-Islamic+World+Forum+%7C+Dr.+Rabia+Al-Maddah+(1)",
+                        caption: { ar: "إلقاء الورقة البحثية في جلسات ملتقى العالم العربي الإسلامي", en: "Presenting the research paper at the Arab-Islamic World Forum" }
+                    },
+                    {
+                        url: "https://placehold.co/800x480/F6EFE0/1B2432?text=Arab-Islamic+World+Forum+%7C+Panel+%26+Discussion+(2)",
+                        caption: { ar: "مداخلات ونقاشات علمية مع الباحثين المشاركين في الملتقى", en: "Academic discussions with participating researchers at the forum" }
+                    }
+                ]
+            },
+            {
+                id: 102,
+                member: { ar: "أعضاء هيئة التدريس - قسم التاريخ", en: "History Department Faculty" },
+                date: { ar: "أكتوبر 2026", en: "October 2026" },
+                tag: { ar: "ورشة بحثية", en: "Research Workshop" },
+                title: {
+                    ar: "مشاركة الأساتذة في ورش منهجية البحث ومشاريع التخرج",
+                    en: "Faculty Participation in Research Methodology & Graduation Workshops"
+                },
+                summary: {
+                    ar: "تقديم جلسات إرشادية ومنهجية لطلبة القسم حول صياغة الخطط البحثية ونقد المصادر التاريخية وإعداد مشاريع التخرج.",
+                    en: "Conducting methodological guidance sessions for students on drafting research proposals, source criticism, and graduation projects."
+                },
+                details: {
+                    ar: "شارك نخبة من أعضاء هيئة التدريس بقسم التاريخ بكلية الآداب السواني في تقديم إرشادات عملية للطلاب حول مناهج البحث التاريخي، وتحقيق الوثائق، وتنظيم الهوامش والمراجع وفق الضوابط الأكاديمية المعتمدة.",
+                    en: "Faculty members from the Department of History at Al-Swani Faculty of Arts provided practical guidance to students on historical research methodology, document verification, and citation standards."
+                },
+                photos: [
+                    {
+                        url: "https://placehold.co/800x480/243042/F6EFE0?text=Faculty+Research+Workshop+%7C+Al-Swani+Faculty+of+Arts",
+                        caption: { ar: "جلسة الإرشاد المنهجي والبحثي لطلبة قسم التاريخ", en: "Methodological and research advising session for History students" }
+                    }
+                ]
+            },
+            {
+                id: 103,
+                member: { ar: "لجنة التراث والأنشطة العلمية", en: "Heritage & Scientific Committee" },
+                date: { ar: "سبتمبر 2026", en: "September 2026" },
+                tag: { ar: "تراث وأرشيف", en: "Heritage & Archive" },
+                title: {
+                    ar: "مبادرات توثيق الذاكرة المحلية والتراث التاريخي بليبيا",
+                    en: "Initiatives for Documenting Local Memory & Historical Heritage in Libya"
+                },
+                summary: {
+                    ar: "أنشطة علمية وثقافية يشارك فيها أساتذة القسم لتعزيز الوعي الأرشيفي وصون الموروث التاريخي والحضاري.",
+                    en: "Scientific and cultural activities with faculty participation to promote archival awareness and safeguard historical heritage."
+                },
+                details: {
+                    ar: "يحرص أعضاء هيئة التدريس بقسم التاريخ على ربط المقررات النظرية بالواقع البحثي والميداني عبر الندوات والمحاضرات التخصصية التي تبرز الدور الحضاري لليبيا في حوض البحر المتوسط والعمق الأفريقي.",
+                    en: "Department faculty members connect theoretical coursework with field and archival scholarship through specialized seminars highlighting Libya's role across the Mediterranean and Africa."
+                },
+                photos: [
+                    {
+                        url: "https://placehold.co/800x480/3B573E/FAF6EE?text=Historical+Heritage+%26+Archival+Activity",
+                        caption: { ar: "فعالية توثيق التراث التاريخي والأرشيفي بمشاركة أساتذة القسم", en: "Historical heritage and archival documentation event with faculty" }
+                    }
+                ]
+            }
+        ];
+
+        // متغيرات حالة التصفية
+        let currentSemester = "all";
+        let currentSpec = "all";
+        let currentSearch = "";
+        let currentFacultySpec = "all";
+        let currentFacultySearch = "";
+        let currentNewsCat = "all";
+
+        function updateSemesterSummary() {
+            const metaMap = uiTranslations[currentLang].sem_meta;
+            const info = metaMap[currentSemester] || metaMap.all;
+            document.getElementById("semester-summary-title").textContent = info.title;
+            document.getElementById("semester-summary-stats").textContent = info.stats;
+        }
+
+        function renderCourses() {
+            updateSemesterSummary();
+            const grid = document.getElementById("courses-grid");
+            const noMsg = document.getElementById("no-courses-msg");
+            
+            const filtered = coursesData.filter(course => {
+                const matchSem = currentSemester === "all" || course.semester === currentSemester;
+                const matchSpec = currentSpec === "all" || course.spec === currentSpec;
+                const query = currentSearch.trim().toLowerCase();
+                const nameAr = course.name.ar.toLowerCase();
+                const nameEn = course.name.en.toLowerCase();
+                const descAr = course.desc.ar.toLowerCase();
+                const descEn = course.desc.en.toLowerCase();
+                const code = course.code.toLowerCase();
+
+                const matchSearch = query === "" ||
+                    code.includes(query) ||
+                    nameAr.includes(query) ||
+                    nameEn.includes(query) ||
+                    descAr.includes(query) ||
+                    descEn.includes(query);
+
+                return matchSem && matchSpec && matchSearch;
+            });
+
+            grid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                grid.classList.add("hidden");
+                noMsg.classList.remove("hidden");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            noMsg.classList.add("hidden");
+
+            const semesterNames = {
+                ar: {
+                    "1": "الفصل الأول", "2": "الفصل الثاني", "3": "الفصل الثالث", "4": "الفصل الرابع",
+                    "5": "الفصل الخامس", "6": "الفصل السادس", "7": "الفصل السابع", "8": "الفصل الثامن"
+                },
+                en: {
+                    "1": "Semester 1", "2": "Semester 2", "3": "Semester 3", "4": "Semester 4",
+                    "5": "Semester 5", "6": "Semester 6", "7": "Semester 7", "8": "Semester 8"
+                }
+            };
+
+            filtered.forEach(course => {
+                const titleText = course.name[currentLang] || course.name.ar;
+                const secondaryTitle = currentLang === "ar" ? course.name.en : course.name.ar;
+                const descText = course.desc[currentLang] || course.desc.ar;
+                const specText = course.specLabel[currentLang] || course.specLabel.ar;
+                const semText = semesterNames[currentLang][course.semester];
+                const creditsText = course.credits === 2 && currentLang === "ar"
+                    ? t("course_unit_single")
+                    : `${course.credits} ${t("course_units_suffix")}`;
+                const prereqText = course.prereq ? course.prereq : t("course_no_prereq");
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-lg transition-all flex flex-col justify-between fade-in";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-extrabold tracking-wider" dir="ltr">${course.code}</span>
+                            <span class="px-3 py-1 rounded-full bg-parchment-100 text-navy-900 text-xs font-semibold">${semText}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug">${titleText}</h3>
+                        <p class="text-[11px] text-gray-400 mt-0.5 mb-2.5">${secondaryTitle}</p>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-3">${descText}</p>
+                        <div class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-xl px-3 py-2 text-navy-900 flex items-center justify-between gap-2">
+                            <span class="font-bold text-gray-600"><i class="fas fa-link text-gold-600 me-1"></i>${t("course_prereq_label")}</span>
+                            <span class="font-bold text-navy-900" dir="ltr">${prereqText}</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-parchment-200 flex items-center justify-between text-xs gap-2">
+                        <span class="text-olive-600 font-bold"><i class="fas fa-tag me-1"></i>${specText}</span>
+                        <span class="text-gray-600 font-bold shrink-0"><i class="fas fa-clock me-1 text-navy-900"></i>${creditsText}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // دالة عرض أعضاء هيئة التدريس
+        function renderFaculty() {
+            const grid = document.getElementById("faculty-grid");
+            const noMsg = document.getElementById("no-faculty-msg");
+            if (!grid) return;
+
+            const filtered = facultyData.filter(member => {
+                const matchSpec = currentFacultySpec === "all" ||
+                    member.spec === currentFacultySpec ||
+                    (currentFacultySpec === "libya" && (
+                        member.bio.ar.includes("ليبيا") ||
+                        member.courses.ar.some(c => c.includes("ليبيا"))
+                    ));
+
+                const q = currentFacultySearch.trim().toLowerCase();
+                const nameAr = member.name.ar.toLowerCase();
+                const nameEn = member.name.en.toLowerCase();
+                const rankAr = member.rank.ar.toLowerCase();
+                const rankEn = member.rank.en.toLowerCase();
+                const bioAr = member.bio.ar.toLowerCase();
+                const bioEn = member.bio.en.toLowerCase();
+                const coursesStr = (member.courses.ar.join(" ") + " " + member.courses.en.join(" ")).toLowerCase();
+
+                const matchSearch = q === "" ||
+                    nameAr.includes(q) ||
+                    nameEn.includes(q) ||
+                    rankAr.includes(q) ||
+                    rankEn.includes(q) ||
+                    bioAr.includes(q) ||
+                    bioEn.includes(q) ||
+                    coursesStr.includes(q);
+
+                return matchSpec && matchSearch;
+            });
+
+            grid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                grid.classList.add("hidden");
+                if (noMsg) noMsg.classList.remove("hidden");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            if (noMsg) noMsg.classList.add("hidden");
+
+            filtered.forEach(member => {
+                const coursesList = member.courses[currentLang] || member.courses.ar;
+                const coursesBadges = coursesList.map(c =>
+                    `<span class="inline-block px-2.5 py-1 rounded-lg bg-parchment-100 text-navy-900 text-[11px] font-semibold border border-parchment-200">${c}</span>`
+                ).join("");
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-3xl p-6 shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-xl transition-all flex flex-col justify-between fade-in";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl shrink-0 shadow">
+                                <i class="fas ${member.icon || 'fa-user-graduate'}"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-parchment-100 text-olive-600 text-[11px] font-bold mb-1">${member.rank[currentLang]}</span>
+                                <h3 class="text-lg font-bold text-navy-900 leading-snug">${member.name[currentLang]}</h3>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-4">${member.bio[currentLang]}</p>
+                        <div class="mb-4">
+                            <div class="text-[11px] font-bold text-navy-900 mb-2"><i class="fas fa-book text-gold-600 me-1"></i>${t("taught_courses_label")}</div>
+                            <div class="flex flex-wrap gap-1.5">${coursesBadges}</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-parchment-200 space-y-2 text-xs">
+                        <div class="flex items-center justify-between text-gray-600 gap-2">
+                            <span class="font-bold text-navy-900"><i class="far fa-clock text-gold-600 me-1"></i>${t("office_hours_label")}</span>
+                            <span class="text-end">${member.hours[currentLang]}</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-1 gap-2">
+                            <span class="text-gray-500 text-[11px] truncate" dir="ltr">${member.email}</span>
+                            <button type="button" onclick="copyEmail('${member.email}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-gold-500 text-navy-900 hover:text-navy-950 text-[11px] font-bold transition shrink-0">
+                                <i class="far fa-copy me-1"></i>${t("btn_copy_link").replace("الرابط", "البريد").replace("Link", "Email")}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderFacultyActivities() {
+            const grid = document.getElementById("activities-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            facultyActivitiesData.forEach(act => {
+                const mainPhoto = act.photos[0];
+                const photosCountText = `${act.photos.length} ${t("activity_photos_count")}`;
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-sm border border-parchment-200 hover:border-gold-500 hover:shadow-xl transition-all flex flex-col justify-between fade-in group";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 bg-navy-900 overflow-hidden">
+                            <img src="${mainPhoto.url}" alt="${act.title[currentLang]}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x480/1B2432/D4AC68?text=Faculty+Activity';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-[11px] font-extrabold shadow">
+                                ${act.tag[currentLang]}
+                            </span>
+                            <span class="absolute bottom-3 end-3 px-2.5 py-1 rounded-lg bg-navy-950/80 text-parchment-100 text-[11px] font-semibold">
+                                <i class="far fa-images me-1 text-gold-400"></i>${photosCountText}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 text-xs text-gray-500 mb-2">
+                                <span class="font-bold text-olive-600"><i class="fas fa-user-check me-1"></i>${act.member[currentLang]}</span>
+                                <span><i class="far fa-calendar-alt me-1 text-gold-600"></i>${act.date[currentLang]}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-navy-900 leading-snug mb-2">${act.title[currentLang]}</h4>
+                            <p class="text-gray-600 text-xs leading-relaxed">${act.summary[currentLang]}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button type="button" onclick="openActivityModal(${act.id})" class="w-full py-2.5 rounded-xl bg-parchment-100 hover:bg-navy-900 text-navy-900 hover:text-gold-400 font-bold text-xs transition flex items-center justify-center gap-2 border border-parchment-200">
+                            <i class="fas fa-photo-video"></i>
+                            <span>${t("activity_view_photos")}</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderNews(category = currentNewsCat) {
+            currentNewsCat = category;
+            const grid = document.getElementById("news-grid");
+            grid.innerHTML = "";
+
+            const filtered = category === "all" ? newsData : newsData.filter(item => item.category === category);
+
+            filtered.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "bg-navy-800/90 backdrop-blur-sm rounded-3xl p-6 border border-navy-700 hover:border-gold-500/50 transition-all flex flex-col justify-between fade-in shadow-lg";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold border ${item.badgeColor}">${item.catLabel[currentLang]}</span>
+                            <span class="text-xs text-gray-400"><i class="far fa-calendar-alt me-1 text-gold-400"></i>${item.date[currentLang]}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2.5 leading-snug">${item.title[currentLang]}</h3>
+                        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-5">${item.summary[currentLang]}</p>
+                    </div>
+                    <button type="button" onclick="openNewsModal(${item.id})" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-gold-500 text-gold-400 hover:text-navy-950 font-bold text-xs transition flex items-center justify-center gap-2 border border-gold-500/30">
+                        <span>${t("read_more")}</span>
+                        <i class="fas ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const htmlEl = document.documentElement;
+            htmlEl.lang = lang;
+            htmlEl.dir = lang === "ar" ? "rtl" : "ltr";
+
+            document.title = t("page_title");
+            document.getElementById("lang-btn-label").textContent = lang === "ar" ? "EN" : "عربي";
+            document.getElementById("lang-btn-label-mobile").textContent = lang === "ar" ? "EN" : "عربي";
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (uiTranslations[lang][key] !== undefined) {
+                    el.innerHTML = uiTranslations[lang][key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (uiTranslations[lang][key] !== undefined) {
+                    el.placeholder = uiTranslations[lang][key];
+                }
+            });
+
+            renderCourses();
+            renderFaculty();
+            renderFacultyActivities();
+            renderNews(currentNewsCat);
+        }
+
+        function openNewsModal(id) {
+            const item = newsData.find(n => n.id === id);
+            if (!item) return;
+
+            document.getElementById("modal-badge").textContent = item.catLabel[currentLang];
+            document.getElementById("modal-title").textContent = item.title[currentLang];
+            document.getElementById("modal-meta").innerHTML = `<i class="far fa-calendar-alt me-1 text-gold-600"></i> ${t("modal_pub_prefix")} ${item.date[currentLang]} ${t("modal_pub_suffix")}`;
+            document.getElementById("modal-body").innerHTML = `<p>${item.details[currentLang]}</p>`;
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function openActivityModal(id) {
+            const act = facultyActivitiesData.find(a => a.id === id);
+            if (!act) return;
+
+            document.getElementById("modal-badge").textContent = act.tag[currentLang];
+            document.getElementById("modal-title").textContent = act.title[currentLang];
+            document.getElementById("modal-meta").innerHTML = `<i class="fas fa-user-check me-1 text-gold-600"></i> ${act.member[currentLang]} • <i class="far fa-calendar-alt mx-1 text-gold-600"></i> ${act.date[currentLang]}`;
+
+            const galleryHtml = act.photos.map(p => `
+                <figure class="rounded-2xl overflow-hidden border border-parchment-200 bg-parchment-50">
+                    <img src="${p.url}" alt="${p.caption[currentLang]}"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x480/1B2432/D4AC68?text=Activity+Photo';"
+                         class="w-full h-48 object-cover">
+                    <figcaption class="px-3 py-2 text-xs text-gray-600 font-medium">${p.caption[currentLang]}</figcaption>
+                </figure>
+            `).join("");
+
+            document.getElementById("modal-body").innerHTML = `
+                <p class="mb-4">${act.details[currentLang]}</p>
+                <div class="grid sm:grid-cols-2 gap-3">${galleryHtml}</div>
+            `;
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = message;
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3500);
+        }
+
+        function copyText(text, customMessage) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(customMessage || text);
+            } catch (err) {
+                showToast(t("toast_copy_fail"));
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyEmail(email) {
+            const msg = currentLang === "ar"
+                ? `تم نسخ البريد الإلكتروني: ${email}`
+                : `Email copied to clipboard: ${email}`;
+            copyText(email, msg);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCourses();
+            renderFaculty();
+            renderFacultyActivities();
+            renderNews("all");
+
+            const handleLangSwitch = () => {
+                applyLanguage(currentLang === "ar" ? "en" : "ar");
+            };
+            document.getElementById("lang-toggle-btn").addEventListener("click", handleLangSwitch);
+            document.getElementById("lang-toggle-btn-mobile").addEventListener("click", handleLangSwitch);
+
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileMenu.classList.add("hidden");
+                });
+            });
+
+            document.querySelectorAll(".sem-tab").forEach(tab => {
+                tab.addEventListener("click", (e) => {
+                    document.querySelectorAll(".sem-tab").forEach(t => {
+                        t.className = "sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition";
+                    });
+                    e.currentTarget.className = "sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-500 text-navy-950 shadow-sm transition";
+                    currentSemester = e.currentTarget.dataset.sem;
+                    renderCourses();
+                });
+            });
+
+            document.querySelectorAll(".spec-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    document.querySelectorAll(".spec-btn").forEach(b => {
+                        b.className = "spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition";
+                    });
+                    e.currentTarget.className = "spec-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition";
+                    currentSpec = e.currentTarget.dataset.spec;
+                    renderCourses();
+                });
+            });
+
+            document.getElementById("course-search").addEventListener("input", (e) => {
+                currentSearch = e.target.value;
+                renderCourses();
+            });
+
+            document.querySelectorAll(".fspec-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    document.querySelectorAll(".fspec-btn").forEach(b => {
+                        b.className = "fspec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition";
+                    });
+                    e.currentTarget.className = "fspec-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition";
+                    currentFacultySpec = e.currentTarget.dataset.fspec;
+                    renderFaculty();
+                });
+            });
+
+            document.getElementById("faculty-search").addEventListener("input", (e) => {
+                currentFacultySearch = e.target.value;
+                renderFaculty();
+            });
+
+            document.getElementById("reset-filters-btn").addEventListener("click", () => {
+                currentSemester = "all";
+                currentSpec = "all";
+                currentSearch = "";
+                document.getElementById("course-search").value = "";
+                
+                document.querySelectorAll(".sem-tab").forEach((t, idx) => {
+                    t.className = idx === 0 
+                        ? "sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-500 text-navy-950 shadow-sm transition"
+                        : "sem-tab shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-parchment-200 hover:border-gold-500 transition";
+                });
+                
+                document.querySelectorAll(".spec-btn").forEach((b, idx) => {
+                    b.className = idx === 0
+                        ? "spec-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition"
+                        : "spec-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 text-navy-900 hover:bg-parchment-200 transition";
+                });
+
+                renderCourses();
+            });
+
+            document.querySelectorAll(".news-filter-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    document.querySelectorAll(".news-filter-btn").forEach(b => {
+                        b.className = "news-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-gray-200 hover:bg-navy-700 border border-navy-700 transition";
+                    });
+                    e.currentTarget.className = "news-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition";
+                    renderNews(e.currentTarget.dataset.cat);
+                });
+            });
+
+            document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+            document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+            document.getElementById("detail-modal").addEventListener("click", (e) => {
+                if (e.target.id === "detail-modal") closeModal();
+            });
+
+            document.getElementById("contact-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("sender-name").value;
+                const msg = currentLang === "ar"
+                    ? `شكراً لك ${name}، تم استلام رسالتك بنجاح وسيتواصل معك القسم قريباً.`
+                    : `Thank you ${name}, your message has been received and the department will respond soon.`;
+                showToast(msg);
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
